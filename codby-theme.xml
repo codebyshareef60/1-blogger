@@ -1,0 +1,711 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html>
+<!-- (c) 2026 Codebyshareef. All rights reserved. CodBy Blogger theme. -->
+<html b:css='false' b:defaultwidgetversion='2' b:layoutsVersion='3' b:responsive='true' lang='en' xmlns='http://www.w3.org/1999/xhtml' xmlns:b='http://www.google.com/2005/gml/b' xmlns:data='http://www.google.com/2005/gml/data' xmlns:expr='http://www.google.com/2005/gml/expr'>
+<head>
+<meta charset='utf-8'/>
+<meta content='width=device-width,initial-scale=1,viewport-fit=cover' name='viewport'/>
+<meta content='#ffffff' name='theme-color'/>
+<link href='https://i.ibb.co/sdhZf2gs/bitr-white-A.png' rel='icon' type='image/png'/>
+<b:include data='blog' name='all-head-content'/>
+<b:if cond='data:view.isHomepage'><title>CodBy — Website Source Code Analyzer</title>
+<meta content='CodBy analyzes authorized public website source code, discovers HTML, CSS, JavaScript and assets, and helps you review security findings.' name='description'/>
+<b:else/><title><data:blog.pageName/> — CodBy</title></b:if>
+<link href='https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap' rel='stylesheet'/>
+<style type='text/css'>
+/*<![CDATA[*/
+
+:root{--ink:#11142d;--muted:#5d6078;--purple:#5632d8;--purple2:#7447ed;--line:#d6d3ea;--hdr:44px;--safe:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+html,body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:var(--ink)}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+html,body{max-width:100%;overflow-x:clip}
+body{min-height:100vh;display:flex;flex-direction:column;padding-top:calc(var(--hdr) + var(--safe));background:#fff}
+a{color:inherit}
+button,input,textarea{font:inherit}
+svg.ico{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none;display:block}
+
+/* ---------- Header (compact, no border on hamburger, blends with status bar) ---------- */
+.site-header{position:fixed!important;top:0!important;left:0;right:0;height:calc(var(--hdr) + var(--safe));padding:var(--safe) 3.6vw 0;flex:none;background:#fff;border-bottom:1px solid rgba(17,20,45,.05);display:flex;align-items:center;justify-content:space-between;position:fixed;top:0;left:0;right:0;z-index:20}
+.wordmark{font-size:clamp(14px,3.6vw,22px);font-weight:800;letter-spacing:-.6px;text-decoration:none}
+.wordmark span{color:var(--purple)}
+.menu-btn{width:36px;height:36px;margin-right:-8px;border:0;border-radius:50%;background:transparent;box-shadow:none;display:grid;place-items:center;cursor:pointer;padding:0;-webkit-tap-highlight-color:transparent}
+.menu-btn i,.menu-btn i:before,.menu-btn i:after{display:block;width:18px;height:2px;background:#151515;border-radius:2px;content:"";position:relative;transition:transform .2s ease,top .2s ease,background .2s}
+.menu-btn i:before{position:absolute;top:-5.5px}
+.menu-btn i:after{position:absolute;top:5.5px}
+.menu-btn.open i{background:transparent}
+.menu-btn.open i:before{top:0;transform:rotate(45deg)}
+.menu-btn.open i:after{top:0;transform:rotate(-45deg)}
+
+/* ---------- Menu: small rounded card dropping from the top-right ---------- */
+.backdrop{position:fixed;top:calc(var(--hdr) + var(--safe));left:0;right:0;bottom:0;background:rgba(17,20,45,.14);z-index:18;opacity:0;visibility:hidden;transition:opacity .2s ease}
+.backdrop.open{opacity:1;visibility:visible}
+.drawer{position:fixed;top:calc(var(--hdr) + var(--safe) + 6px);right:3.3vw;width:min(230px,66vw);background:#fff;border:1px solid #e6e3f2;border-radius:12px;box-shadow:0 14px 34px rgba(30,20,90,.18);padding:6px;z-index:19;opacity:0;visibility:hidden;transform:translateY(-6px) scale(.97);transform-origin:top right;transition:opacity .18s ease,transform .18s ease,visibility .18s}
+.drawer.open{opacity:1;visibility:visible;transform:none}
+.drawer a{display:block;padding:11px 12px;text-decoration:none;border-radius:8px;color:var(--ink);font-weight:550;font-size:13.5px;line-height:1.2}
+.drawer a:active,.drawer a:hover{background:#f3f1ff;color:var(--purple)}
+.drawer a:first-child{color:var(--purple);background:#f6f4ff}
+
+/* ---------- Hero (compact; sizes scale with screen width) ---------- */
+main{flex:1 0 auto;width:100%;max-width:1000px;margin:0 auto;padding:8.6vw 3.3vw 4.2vw}
+.eyebrow{font-size:clamp(10px,2.45vw,13px);line-height:1.2;letter-spacing:.1px;color:var(--purple);font-weight:650;text-align:center;display:flex;align-items:center;justify-content:center;gap:3.6vw;white-space:nowrap}
+.eyebrow:before,.eyebrow:after{content:"";height:1.5px;width:12vw;max-width:80px;background:#cfcbe0}
+h1{font-size:clamp(17px,4.5vw,34px);letter-spacing:-.3px;text-align:center;margin:3.4vw 0 2.4vw;line-height:1.2;white-space:nowrap}
+.lead{font-size:clamp(11px,2.95vw,15px);line-height:1.55;text-align:center;color:var(--muted);max-width:none;margin:0 auto 4.4vw}
+
+/* ---------- Tool card ---------- */
+.tool-card{background:#fff;border:1px solid var(--line);max-width:1000px;margin:0 auto}
+.tool-tabs{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;width:100%;gap:0;border-bottom:1px solid var(--line)}
+.tool-tabs>*{min-width:0;width:100%}
+.tab{height:clamp(46px,12vw,58px);background:#fff;border:0;border-right:1px solid var(--line);color:var(--ink);cursor:pointer;font-weight:500;font-size:clamp(11px,2.9vw,14px);line-height:1.1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(4px,1.3vw,7px);padding:0 2px;white-space:nowrap}
+.tab:last-child{border-right:0}
+.tab.active{color:var(--purple);background:#f3f1ff;box-shadow:inset 0 -2.5px var(--purple)}
+.tab-icon{width:clamp(16px,4.4vw,22px);height:clamp(16px,4.4vw,22px);display:block}
+.tab-icon svg{display:block;width:100%;height:100%}
+
+/* ---------- Analyzer panel ---------- */
+.panel{padding:3.3vw 3.1vw 3.6vw}
+.input-wrap{position:relative}
+.input-wrap .ico{position:absolute;left:clamp(9px,2.3vw,12px);top:50%;transform:translateY(-50%);width:clamp(13px,3.4vw,17px);height:clamp(13px,3.4vw,17px);color:#4a4670;pointer-events:none}
+.field{height:max(38px,6.7vw);width:100%;border:1px solid var(--line);border-radius:4px;background:#fff;padding:0 10px;color:var(--ink);font-size:clamp(11.5px,3vw,14px);outline:0;text-overflow:ellipsis}
+.input-wrap .field{padding-left:clamp(30px,7.6vw,38px)}
+.field::placeholder{color:#8b88a6}
+.field:focus{border-color:var(--purple);box-shadow:0 0 0 3px #7447ed20}
+textarea.field{height:150px;padding:10px 12px;resize:vertical}
+.actions{display:flex;flex-direction:row;gap:2.1vw;justify-content:center;margin:4vw 0 3.4vw}
+.btn{height:max(36px,7.2vw);border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:4px;padding:0 clamp(10px,3.2vw,16px);font-size:clamp(12px,3.1vw,14px);font-weight:550;cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:clamp(5px,1.6vw,8px)}
+.btn .ico{font-size:clamp(12px,3.2vw,16px)}
+.actions .btn{flex:none}
+.actions .btn.primary{padding:0 clamp(14px,4vw,20px)}
+.btn.primary{background:linear-gradient(135deg,#4b33ea,#5b3ff2);border-color:#4b33ea;color:#fff;font-weight:500}
+.btn:hover{filter:brightness(.98)}
+.info{padding:0;color:#2a2c4a;font-size:clamp(6px,1.9vw,12px);line-height:1.45;display:flex;gap:clamp(4px,1.4vw,8px);align-items:center;justify-content:center;white-space:nowrap}
+.info span{min-width:0}
+.info .ico{font-size:clamp(10px,3vw,16px);color:var(--purple)}
+.drop{border:2px dashed #c6c2db;border-radius:6px;min-height:130px;display:grid;place-items:center;text-align:center;color:var(--muted);padding:16px;background:#fbfaff;font-size:13px}
+.drop.over{border-color:var(--purple);background:#f4f0ff}
+.drop input{display:none}
+.file-label{display:inline-block;margin-top:8px;padding:8px 14px;background:#fff;border:1px solid #c7c3d4;border-radius:4px;color:var(--purple);font-weight:600;cursor:pointer;font-size:13px}
+.status-panel{padding:0}
+.status{margin:0;padding:0 3.1vw 3.4vw;color:var(--muted);font-size:12px;line-height:1.45;overflow-wrap:anywhere}
+.status:empty{display:none}
+.status.ok{color:#16734c}.status.err{color:#b4233f}.status.busy{color:var(--purple)}
+.hidden{display:none!important}
+
+.workspace-host{margin:0}.workspace-tab-intro{display:grid;gap:4px;margin-bottom:12px;color:var(--muted);font-size:12px;line-height:1.45}.workspace-tab-intro strong{color:var(--purple);font-size:14px}.project-workspace{margin:14px 0 0;border-top:1px solid #e3e0eb;padding-top:14px}.workspace-head{display:flex;justify-content:space-between;gap:10px;align-items:start}.workspace-head h2{font-size:16px;margin:0 0 2px}.workspace-head p{font-size:12px;color:var(--muted);margin:0}.workspace-count,.selectedType{font-size:11px;color:var(--purple);background:#f2efff;border-radius:999px;padding:5px 8px;white-space:nowrap}.workspace-search{display:flex;gap:8px;margin-top:11px}.workspace-search .field{height:38px;flex:1}.workspace-search .btn{height:38px}.project-matches{display:grid;gap:5px;margin-top:8px}.match-item{width:100%;border:1px solid #e2dfeb;background:#fff;text-align:left;padding:7px 9px;border-radius:4px;cursor:pointer;font-size:11px;color:var(--ink)}.match-item b{color:var(--purple)}.workspace-grid{display:grid;grid-template-columns:minmax(170px,.8fr) minmax(0,2fr);gap:10px;margin-top:10px}.project-files{border:1px solid #ddd9e7;border-radius:5px;background:#fbfaff;max-height:300px;overflow:auto;padding:5px}.project-file{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;border:0;background:transparent;border-radius:4px;padding:8px;text-align:left;cursor:pointer;color:var(--ink);font-size:11px}.project-file:hover,.project-file.active{background:#eeeaff;color:var(--purple)}.project-file span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.project-file small{color:var(--muted);white-space:nowrap}.project-editor{min-width:0}.editor-head{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-bottom:5px;font-size:12px}.editor-head strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.project-editor-input{width:100%;height:190px;border:1px solid #d8d4e4;border-radius:5px;padding:10px;font:11.5px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;resize:vertical;color:var(--ink);background:#fff}.editor-actions,.replace-row{display:flex;gap:7px;margin-top:7px}.editor-actions .btn,.replace-row .btn{height:34px;font-size:11px}.editor-actions .btn{flex:1}.replace-row .field{height:34px;min-width:0;flex:1;font-size:11px}.btn.danger{color:#a51d3b;border-color:#d9b9c2}.workspace-note{font-size:11px;color:var(--muted);margin:7px 0 0}.workspace-search+.project-matches:empty{display:none}@media(max-width:650px){#findings{max-height:270px}.workspace-grid{grid-template-columns:1fr}.project-files{max-height:150px}.workspace-head{align-items:center}.replace-row{flex-wrap:wrap}.replace-row .field{flex-basis:calc(50% - 4px)}.replace-row .btn{flex:1 1 100%}}
+/* ---------- Results (only after a scan) ---------- */
+.results{margin-top:4vw}
+.metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:12px}
+.metric,.result-panel{background:#fff;border:1px solid #d5d1df;padding:12px;min-width:0}
+.metric strong{display:block;font-size:20px}
+.metric span{color:var(--muted);font-size:12px}
+.result-panel{margin-top:10px}
+.result-panel h2{font-size:16px;margin:0 0 6px}
+.finding{border-left:3px solid #999;padding:8px 9px;margin:6px 0;background:#fbfbfe;overflow-wrap:anywhere}.finding:first-child{margin-top:0}
+.finding.high{border-color:#c62845}.finding.medium{border-color:#b76500}.finding.low{border-color:#1769e0}.finding.good{border-color:#13795b}
+.finding h3{margin:3px 0 6px;font-size:14.5px}
+.finding p{font-size:12px;line-height:1.4;margin:4px 0}.finding .mono{max-height:90px;padding:7px;font-size:10.5px}
+#findings{max-height:320px;overflow-y:auto;padding-right:4px;overscroll-behavior:contain}.badge{font-size:9px;letter-spacing:.08em;font-weight:800;color:#555}
+.mono{white-space:pre-wrap;word-break:break-word;font:11.5px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;background:#f7f7fb;padding:10px;border-radius:4px;max-height:420px;overflow:auto}
+.result-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.result-actions .btn{height:38px;flex:1 1 120px}
+
+/* ---------- Ad space (matches design: lavender block, not too tall) ---------- */
+.ad-slot{display:flex;align-items:center;justify-content:center;width:100%;max-width:1000px;height:clamp(150px,45vw,260px);margin:4.5vw auto 0;background:#eeecfc;border:0}
+.ad-slot:before{content:"Advertisement Space\A(Auto Ads)";white-space:pre;text-align:center;line-height:1.5;font-size:clamp(11px,2.9vw,14px);color:#6f6aa8}
+
+/* ---------- Footer: links in ONE line ---------- */
+footer{flex:none;background:#fff;border-top:1px solid #e6e3ef;padding:3.4vw 2vw 5vw;text-align:center}
+.footer-links{display:flex;justify-content:center;flex-wrap:wrap;align-items:center;row-gap:8px;margin:0 0 3.4vw;white-space:nowrap;max-width:100%}
+.footer-links a{text-decoration:none;color:#3a2fc9;font-size:12px;line-height:1;padding:0 .6em;border-left:1px solid #6b6a85}
+.footer-links a:first-child{border-left:0}
+.footer-brand{border-top:1px solid #dcdae8;padding-top:3.2vw;margin:0 1.5vw}
+footer p{margin:2px 0;color:#2a2c5a;font-size:clamp(10px,2.75vw,13px);line-height:1.5}
+footer .dev strong{color:var(--purple);font-weight:600}
+
+.page-content{background:#fff;border:1px solid #d4d0df;padding:30px;max-width:820px;margin:30px auto;line-height:1.7}
+.page-content h2{color:var(--purple)}
+
+/* ---------- Desktop / tablet ---------- */
+@media(min-width:651px){
+  :root{--hdr:60px}
+  .site-header{padding-left:clamp(20px,4vw,40px);padding-right:clamp(20px,4vw,40px)}
+  .wordmark{font-size:24px}
+  .menu-btn{margin-right:-8px}
+  .drawer{right:24px}
+  main{padding:40px 20px 36px}
+  .eyebrow{font-size:13px;gap:18px}
+  .eyebrow:before,.eyebrow:after{width:70px}
+  h1{font-size:34px;margin:14px 0 10px}
+  .lead{font-size:15px;max-width:620px;margin-bottom:28px}
+  .tab{height:64px;font-size:14px;gap:6px}
+  .tab-icon{width:22px;height:22px}
+  .panel{padding:22px 24px}
+  .field{height:48px;font-size:14px}
+  .input-wrap .field{padding-left:42px}
+  .input-wrap .ico{left:14px;width:18px;height:18px}
+  .actions{gap:12px;margin:18px 0}
+  .btn{height:42px;font-size:14px;padding:0 20px}
+  .actions .btn.primary{padding:0 26px}
+  .info{font-size:12.5px}
+  .status{padding:0 24px 18px}
+  .metrics{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .ad-slot{height:260px;margin-top:20px}
+  footer{padding:18px 20px 26px}
+  .footer-links{margin-bottom:14px}
+  .footer-links a{font-size:13px;padding:0 16px}
+  footer p{font-size:13px}
+  .footer-brand{padding-top:14px}
+}
+
+/* ===== bitr design ===== */
+:root{--ink:#0f0f12;--muted:#667085;--purple:#5b3df5;--purple2:#5b3df5;--line:#ececef;--tint:#f1eeff;--hdr:48px}
+html,body{font-family:"Plus Jakarta Sans",Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+.site-header{padding-left:12px;padding-right:12px;border-bottom:1.5px solid var(--ink)}
+.wordmark{font-size:clamp(18px,4.6vw,22px);letter-spacing:-.04em}
+.drawer{border:1px solid var(--line);border-radius:14px;box-shadow:0 8px 24px rgba(15,15,18,.08)}
+.drawer a{font-weight:600;font-size:14px;border-radius:9px}
+main{padding:14px 16px 26px}
+.eyebrow{display:none}
+h1{font-size:clamp(20px,6.2vw,40px);font-weight:800;letter-spacing:-.04em;white-space:normal;margin:0 0 8px}
+.lead{font-size:clamp(13px,3.5vw,16px);color:var(--muted);max-width:560px;margin:0 auto 14px}
+.tool-card{max-width:960px;border:0;background:transparent}
+.tool-tabs{border:1.5px solid var(--ink);margin-bottom:10px}
+.tab{height:56px;font-weight:700;font-size:clamp(11.5px,3.1vw,13.5px);border-right:1.5px solid var(--ink)}
+.tab.active{background:var(--tint);box-shadow:inset 0 -3px var(--purple)}
+.tab-icon{color:var(--purple)}
+.panel{padding:0 0 4px}
+.field{height:48px;border:1.5px solid var(--ink);border-radius:0;font-size:14.5px;font-weight:500}
+.field:focus{border-color:var(--purple);box-shadow:0 0 0 3px rgba(91,61,245,.14)}
+textarea.field{height:150px}
+.actions{margin:10px 0}
+.actions .btn{flex:1}
+.btn{height:46px;border-radius:0;border:1.5px solid var(--ink);font-weight:700;font-size:14px}
+.btn.primary{background:var(--purple);border-color:var(--purple);font-weight:700}
+.info{white-space:normal;font-size:12px;color:#3f3f4a;border:1.5px solid var(--ink);padding:12px 14px;justify-content:flex-start}
+.status{padding:8px 0 0}
+.drop{border:1.5px dashed var(--ink);border-radius:0;background:#fff}
+.file-label{border:1.5px solid var(--ink);border-radius:0;font-weight:700}
+.metric,.result-panel{border:1.5px solid var(--ink)}
+.result-actions .btn,.workspace-search .btn{height:42px}
+.editor-actions .btn,.replace-row .btn{height:36px;font-size:12px}
+.replace-row .field{height:36px;font-size:12px}
+.workspace-search .field{height:42px}
+.match-item,.project-files,.project-editor-input,.mono,.project-file{border-radius:0}
+.project-files,.project-editor-input{border-color:var(--ink)}
+.workspace-count,.selectedType{background:var(--tint)}
+footer{border-top:1px solid var(--line);padding:16px 16px 22px}
+.footer-links{white-space:normal}
+.footer-links a{color:var(--muted);font-weight:500;font-size:12px;border-left-color:var(--line);padding:0 .7em}
+.footer-brand{border-top-color:var(--line);margin:0;padding-top:12px}
+footer p{color:#3a3a42;font-size:clamp(11px,2.9vw,13px)}
+footer .dev strong{color:var(--ink);font-weight:700}
+@media(min-width:651px){:root{--hdr:60px}main{padding-top:40px}h1{font-size:44px}.tab{height:64px}.footer-links a{font-size:13px;padding:0 16px}}
+/* pages and posts */
+.back{margin-right:auto;display:inline-flex;align-items:center;gap:6px;border:0;background:none;color:var(--purple);font-weight:700;font-size:14px;text-decoration:none;padding:0;cursor:pointer}
+.ptitle{max-width:820px;margin:0 auto;padding:22px 16px 0;width:100%}
+.ptitle h1{text-align:left;font-size:clamp(24px,6.5vw,36px)}
+.pwrap{max-width:820px;margin:0 auto;padding:6px 16px 24px;width:100%}
+.s-body{font-size:15px;line-height:1.7;color:#3f3f4a;overflow-wrap:anywhere}
+.s-body h2{color:var(--ink);font-size:19px;letter-spacing:-.02em;margin:24px 0 8px}
+.s-body a{color:var(--purple);font-weight:600}
+.s-body img,.s-body iframe,.s-body table{max-width:100%;height:auto}
+#mainbody{flex:1 0 auto;width:100%}
+.plist{display:block;border:1.5px solid var(--ink);padding:14px;margin:0 0 10px;text-decoration:none;font-weight:700}
+
+/* ===== lower sections ===== */
+#cx{--accent:#5b3df5;--soft:#f7f7f8;width:100%;text-align:left}
+#cx .sec{width:100%;max-width:1000px;margin:0 auto;padding:clamp(28px,6vw,48px) 20px}
+#cx .flat{padding-top:0}
+#cx .sh{text-align:center;max-width:520px;margin:0 auto clamp(20px,5vw,30px)}
+#cx .sh h2{font-size:clamp(22px,5.6vw,32px);font-weight:800;letter-spacing:-.035em;line-height:1.15;margin:0}
+#cx .sh p{margin:8px 0 0;color:var(--muted);font-size:14px;line-height:1.6}
+.js #cx .reveal{opacity:0;transform:translateY(10px);transition:opacity .5s ease,transform .5s ease}
+.js #cx .reveal.in{opacity:1;transform:none}
+#cx .d1{transition-delay:.1s}#cx .d2{transition-delay:.2s}#cx .d3{transition-delay:.3s}
+#cx .statband{border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+#cx .statband .sec{padding-top:clamp(22px,5vw,34px);padding-bottom:clamp(22px,5vw,34px)}
+#cx .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;text-align:center}
+#cx .stat b{display:block;font-size:clamp(22px,6vw,36px);font-weight:800;letter-spacing:-.04em;line-height:1.1}
+#cx .stat span{font-size:clamp(11px,2.8vw,13.5px);color:var(--muted);font-weight:600}
+#cx .steps{display:grid;gap:clamp(30px,7vw,48px)}
+#cx .step{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(14px,4vw,32px);align-items:center}
+#cx .step>*{min-width:0}
+#cx .step:nth-child(even) .sv{order:2}
+#cx .num{width:30px;height:30px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font-weight:800;font-size:14px;margin-bottom:10px}
+#cx .step h3{font-size:clamp(18px,4.4vw,24px);font-weight:800;letter-spacing:-.03em;line-height:1.2;margin:0 0 6px}
+#cx .step p{margin:0 0 10px;color:var(--muted);font-size:14px;line-height:1.6}
+#cx .step ul{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:13.5px;font-weight:550}
+#cx .step li:before{content:"\2713";display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:var(--tint);color:var(--accent);font-weight:900;font-size:11px;margin-right:9px}
+#cx .sv{display:grid;place-items:center;min-height:170px;padding:clamp(16px,4vw,24px);background:var(--soft);min-width:0}
+#cx .sv-in{width:100%;max-width:320px;margin:0 auto;min-width:0}
+#cx .typed{background:#fff;border:1px solid var(--line);border-radius:10px;font-family:ui-monospace,Consolas,monospace;font-size:12.5px;padding:12px 14px;overflow:hidden;white-space:nowrap;text-align:center}
+#cx .typed span{display:inline-block;overflow:hidden;vertical-align:bottom;max-width:100%;border-right:2px solid var(--accent)}
+.js #cx .typed span{max-width:0}
+.js #cx .in .typed span{animation:cxtype 2s steps(22) .3s forwards}
+#cx .arr{margin:10px auto;width:28px;height:28px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center}
+#cx .sbox{font-weight:800;font-size:clamp(13px,3.6vw,16px);text-align:center;color:#fff;background:var(--accent);border-radius:10px;padding:12px 10px}
+.js #cx .sbox{opacity:0}.js #cx .in .sbox{animation:cxpop .5s 2s forwards}
+#cx .flow{display:flex;align-items:center;gap:6px;width:100%}
+#cx .node{text-align:center;font-size:11.5px;font-weight:650;flex:none}
+#cx .node i{width:clamp(46px,13vw,56px);height:clamp(46px,13vw,56px);border-radius:14px;background:#fff;border:1px solid var(--line);display:grid;place-items:center;font-size:22px;color:var(--accent);margin:0 auto 6px}
+#cx .dash{flex:1;min-width:10px;height:2px;background:repeating-linear-gradient(90deg,#c9c3ee 0 7px,transparent 7px 14px);background-size:28px 2px;animation:cxdm 1s linear infinite}
+#cx .cxi{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:2;display:block}
+#cx .counter{text-align:center}
+#cx .counter b{display:block;font-size:clamp(52px,14vw,72px);font-weight:800;line-height:1}
+#cx .counter span{font-size:13px;font-weight:600}
+#cx .counter .up{display:inline-block;margin-top:12px;background:#fff;border:1px solid var(--line);color:#12805a;font-weight:800;font-size:12px;padding:6px 14px;border-radius:99px}
+#cx .band{background:var(--soft);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+#cx .f3,#cx .fg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 24px}
+#cx .fg{gap:20px}
+#cx .fc{text-align:center}
+#cx .fv{height:120px;display:grid;place-items:center;margin-bottom:10px}
+#cx .fc h3{font-size:19px;font-weight:800;letter-spacing:-.03em;margin:0 0 6px}
+#cx .fc p{margin:0 auto;max-width:300px;color:var(--muted);font-size:13.5px;line-height:1.55}
+#cx .bars{display:flex;align-items:flex-end;gap:7px;height:92px;width:150px}
+#cx .bars i{flex:1;height:var(--h);border-radius:5px 5px 2px 2px;background:var(--accent);transition:height 1.1s cubic-bezier(.2,.9,.3,1.1)}
+.js #cx .bars i{height:0}.js #cx .in .bars i{height:var(--h)}
+#cx .tree{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 18px;text-align:left;font:12px/1.9 ui-monospace,Consolas,monospace;min-width:160px}
+#cx .tree span{display:block}#cx .tree span+span{padding-left:20px;color:var(--accent)}
+#cx .dl{width:84px;height:84px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font-size:36px;animation:cxbob 2s ease-in-out infinite}
+#cx .mf{display:flex;gap:12px;align-items:flex-start}
+#cx .mf i{width:40px;height:40px;border-radius:12px;background:var(--tint);color:var(--accent);display:grid;place-items:center;font-size:18px;flex:none}
+#cx .mf h4{margin:0 0 3px;font-size:15px;font-weight:700}
+#cx .mf p{margin:0;font-size:13px;color:var(--muted);line-height:1.55}
+#cx .cardx{border:1px solid var(--ink);padding:14px;max-width:700px;margin:0 auto;font-size:13.5px;line-height:1.6}
+#cx .cardx ul{list-style:none;margin:0;padding:0}
+#cx .cardx li{margin:0 0 9px;padding-left:18px;position:relative;color:#3f3f4a}
+#cx .cardx li:before{content:"";position:absolute;left:0;top:.55em;width:8px;height:8px;background:var(--accent)}
+#cx .cardx li b{color:var(--ink)}
+#cx .cardx p{margin:6px 0 0}#cx .cardx a{color:var(--accent);font-weight:700}
+#cx .faq{max-width:700px;margin:0 auto;display:grid;gap:8px}
+#cx details{border:1.5px solid var(--ink);background:#fff}
+#cx summary{cursor:pointer;list-style:none;padding:14px 44px 14px 14px;font-weight:700;font-size:14px;position:relative}
+#cx summary::-webkit-details-marker{display:none}
+#cx summary:after{content:"+";position:absolute;right:16px;top:50%;transform:translateY(-50%);font-size:20px;color:var(--accent)}
+#cx details[open] summary:after{content:"\2212"}
+#cx details p{margin:0;padding:0 14px 14px;color:var(--muted);font-size:13.5px;line-height:1.6}
+.relay-note{margin:10px 0 0;font-size:12px;line-height:1.5;color:#667085;text-align:center}
+@keyframes cxtype{to{max-width:100%}}
+@keyframes cxpop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes cxdm{to{background-position:28px 0}}
+@keyframes cxbob{50%{transform:translateY(-6px)}}
+@media(max-width:700px){#cx .step,#cx .f3,#cx .fg{grid-template-columns:minmax(0,1fr)}#cx .step:nth-child(even) .sv{order:0}}
+@media(prefers-reduced-motion:reduce){#cx *{animation:none!important;transition:none!important}.js #cx .reveal,.js #cx .sbox{opacity:1;transform:none}.js #cx .typed span{max-width:100%}.js #cx .bars i{height:var(--h)}}
+
+
+/* ---------- install button (inside the existing header) ---------- */
+.app-btn{margin-left:auto;margin-right:8px;display:inline-flex;align-items:center;gap:7px;border:0;background:none;padding:6px 4px;color:var(--ink);font-weight:700;font-size:clamp(13px,3.7vw,16px);letter-spacing:-.01em;cursor:pointer;white-space:nowrap;-webkit-tap-highlight-color:transparent}
+.app-btn svg{width:22px;height:22px;stroke:var(--purple);fill:none;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.app-btn[hidden]{display:none}
+.app-ov{position:fixed;inset:0;background:rgba(15,15,18,.45);z-index:60;display:flex;align-items:flex-end;justify-content:center}
+.app-sheet{background:#fff;width:100%;max-width:440px;border-radius:18px 18px 0 0;padding:20px 20px calc(22px + env(safe-area-inset-bottom,0px));font-size:14px;line-height:1.55}
+.app-sheet h3{margin:0 0 8px;font-size:17px}
+.app-sheet ol{margin:8px 0 14px;padding-left:20px}
+.app-sheet button{width:100%;height:44px;border:0;border-radius:10px;background:var(--purple);color:#fff;font-weight:700;font-size:15px;cursor:pointer}
+/* ---------- download progress ---------- */
+.prog{margin:0 3.1vw 12px;border:1px solid var(--line);border-radius:12px;padding:12px;background:#fff}
+.prog.hidden{display:none}
+.pg-top{display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:13px}
+.pg-pct{color:var(--purple)}
+.pg-bar{height:8px;border-radius:99px;background:#eceaf8;overflow:hidden;margin:9px 0 10px}
+.pg-bar i{display:block;height:100%;width:0;background:var(--purple);border-radius:99px;transition:width .25s ease}
+.pg-bar.ind i{width:35%;animation:pgi 1.1s ease-in-out infinite}
+@keyframes pgi{0%{transform:translateX(-100%)}100%{transform:translateX(300%)}}
+.pg-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;text-align:center}
+.pg-stats div{background:#f6f4ff;border-radius:8px;padding:7px 2px;min-width:0}
+.pg-stats b{display:block;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pg-stats span{font-size:10.5px;color:var(--muted)}
+.pg-kinds{margin-top:8px;font-size:11.5px;color:var(--muted);font-weight:600}
+.pg-cur{margin-top:6px;font:11.5px ui-monospace,Menlo,Consolas,monospace;color:var(--purple);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pg-log{list-style:none;margin:6px 0 0;padding:0;font:11px ui-monospace,Menlo,Consolas,monospace;color:var(--muted)}
+.pg-log li{display:flex;justify-content:space-between;gap:10px;padding:2px 0;border-top:1px dashed var(--line)}
+.pg-log li span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.pg-log li small{flex:none;font-size:11px}
+/* ---------- page and post content ---------- */
+.s-body h3{font-size:16px;margin:18px 0 6px;color:var(--ink)}
+.s-body ul,.s-body ol{padding-left:20px}
+.s-body code{background:#f1eeff;padding:1px 5px;border-radius:4px;font-size:.92em}
+.s-body .lede{font-size:16px;color:#4b4e63}
+.s-body .callout{border:1px solid var(--line);border-left:3px solid var(--purple);background:#f7f6ff;padding:12px 14px;margin:16px 0;border-radius:6px}
+.s-body .callout strong{display:block;margin-bottom:4px;color:var(--ink)}
+.s-body a.cta{display:inline-block;background:var(--purple);color:#fff;padding:11px 18px;border-radius:9px;text-decoration:none;font-weight:700;margin:10px 0}
+.s-body .related{margin-top:26px;padding-top:4px;border-top:1px solid var(--line)}
+.s-body .related-links{display:flex;flex-direction:column;gap:6px}
+.s-body .related-links a{display:block;border:1px solid var(--line);border-radius:8px;padding:9px 12px;text-decoration:none;font-weight:600;font-size:14px}
+.s-body .grid{display:grid;gap:10px}
+.s-body .card{display:block;border:1.5px solid var(--ink);padding:12px;text-decoration:none;color:var(--ink)}
+.s-body .card strong{display:block}
+.s-body .card span{display:block;font-weight:400;color:var(--muted);font-size:13.5px;margin-top:3px}
+/*]]>*/
+</style>
+<b:skin><![CDATA[/* styles are in the style tag above */]]></b:skin>
+</head>
+<body>
+<b:if cond='data:view.isHomepage'>
+<header class="site-header"><a class="wordmark" href="/">Cod<span>By</span></a><button class="app-btn" id="appBtn" type="button" aria-label="Install app"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 21h14"/></svg><span>App lagayein</span></button><button class="menu-btn" id="menuBtn" aria-label="Open menu"><i></i></button></header>
+<div class="backdrop" id="backdrop"></div><nav class="drawer" id="drawer"><a href="/">Analyzer</a><a href="/p/about.html">About Us</a><a href="/p/privacy.html">Privacy Policy</a><a href="/p/terms.html">Terms &amp; Conditions</a><a href="/p/contact.html">Contact Us</a><a href="/p/disclaimer.html">Disclaimer</a><a href="/p/help.html">Help &amp; Support</a><a href="/search?max-results=20">SEO Guides</a></nav>
+<main>
+  <div class="eyebrow">CODBY / SOURCE INSPECTOR</div>
+  <h1>Website Source Code Analyzer</h1>
+  <p class="lead">Analyze any website URL to discover and inspect its public source code, technologies and resources.</p>
+  <section class="tool-card" aria-label="CodBy analyzer">
+    <div class="tool-tabs" role="tablist"><button class="tab active" id="urlTab" role="tab" aria-selected="true"><span class="tab-icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></span>Analyze URL</button><button class="tab" id="pasteTab" role="tab" aria-selected="false"><span class="tab-icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/><line x1="14" y1="4" x2="10" y2="20"/></svg></span>Find &amp; Replace</button><button class="tab" id="uploadTab" role="tab" aria-selected="false"><span class="tab-icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><polyline points="16 16 12 12 8 16"/><line x1="12" y1="12" x2="12" y2="21"/><path d="M20.39 18.39A5 5 0 0 0 18 9h-1.26A8 8 0 1 0 3 16.3"/></svg></span>Upload File</button></div>
+    <div class="panel" id="urlPanel"><div class="input-wrap"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg><input id="url" class="field" type="url" placeholder="Enter website URL (e.g. https://example.com)" autocomplete="url"/></div><div class="actions"><button id="analyze" class="btn primary"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>Analyze Now</button><button id="clear" class="btn"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>Clear</button></div><div class="info"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg><span>This tool helps you find HTML, CSS, JavaScript, images, and more from any public website.</span></div><p class="relay-note">If a site blocks direct reading, its address is sent to the CodBy fetch server (2 scans per day per browser) and after that to a free public relay (AllOrigins or CodeTabs). Do not enter private links or links with passwords or tokens.</p></div>
+    <div class="panel hidden" id="pastePanel"><div class="workspace-host" id="projectWorkspaceHost"><div class="workspace-tab-intro"><strong>Find &amp; Replace in the current project</strong><span>Analyze a URL or import a ZIP first. This workspace stays linked to that same project and lets you search locations, edit, replace or delete files.</span></div><div id="projectWorkspace" class="project-workspace hidden" aria-label="Imported project workspace"><div class="workspace-head"><div><h2>Project workspace</h2><p id="projectSummary">Files appear here after a URL scan or import.</p></div><span id="projectCount" class="workspace-count">0 files</span></div><div class="workspace-search"><input id="projectSearch" class="field" type="search" placeholder="Find Firebase, a function, or any code…"/><button id="clearProjectSearch" class="btn">Clear</button></div><div id="projectMatches" class="project-matches" aria-live="polite"></div><div class="workspace-grid"><div id="projectFiles" class="project-files" aria-label="Project files"></div><div class="project-editor"><div class="editor-head"><strong id="selectedPath">Select a file</strong><span id="selectedType">—</span></div><textarea id="projectEditor" class="project-editor-input" spellcheck="false" placeholder="Select a text file to inspect or edit."></textarea><div class="editor-actions"><button id="saveProjectFile" class="btn">Save File Changes</button><button id="deleteProjectFile" class="btn danger">Delete File</button></div><div class="replace-row"><input id="replaceFrom" class="field" placeholder="Find exact text"/><input id="replaceTo" class="field" placeholder="Replace with"/><button id="replaceProjectText" class="btn">Replace All</button></div><p class="workspace-note">Edits affect this local project export only. They do not change the original website.</p></div></div></div></div></div>
+    <div class="panel hidden" id="uploadPanel"><div id="drop" class="drop"><div><div>Drop one or more public source files here</div><div class="drop-hint">HTML, CSS, JS, TS, JSON, XML, SVG, maps and text are supported. ZIP projects and individual source files are supported.</div><label class="file-label" for="file">Choose files</label><input id="file" type="file" multiple="multiple" accept=".zip,.html,.htm,.css,.js,.mjs,.cjs,.ts,.tsx,.jsx,.vue,.json,.xml,.svg,.txt,.map,.webmanifest,.md,image/*,font/*"/></div><div class="mode-help"><strong>Use this for local individual files</strong><span>Select one or more authorized HTML, CSS, JS, TS, JSON, XML, SVG or text files. They go through the same analysis, inventory and export engine. ZIP upload imports a local project into this workspace. The ZIP button in Results exports the updated project.</span></div></div></div>
+    <div class="panel status-panel"><div id="prog" class="prog hidden" aria-live="polite"><div class="pg-top"><span class="pg-title">Preparing…</span><span class="pg-pct"></span></div><div class="pg-bar ind"><i></i></div><div class="pg-stats"><div><b id="pgFiles">0 / 0</b><span>Files</span></div><div><b id="pgSize">0 KB</b><span>Downloaded</span></div><div><b id="pgFail">0</b><span>Skipped</span></div><div><b id="pgVia">—</b><span>Via</span></div></div><div class="pg-kinds" id="pgKinds"></div><div class="pg-cur" id="pgCur"></div><ul class="pg-log" id="pgLog"></ul></div><div id="status" class="status"></div></div>
+<section id="results" class="results hidden"><div class="result-actions"><button id="source" class="btn">Download All Files (ZIP)</button><button id="md" class="btn">Download Markdown</button><button id="json" class="btn">Download JSON</button></div><div class="metrics"><div class="metric"><strong id="mHigh">0</strong><span>High</span></div><div class="metric"><strong id="mMed">0</strong><span>Medium</span></div><div class="metric"><strong id="mLow">0</strong><span>Low / Review</span></div><div class="metric"><strong id="mFiles">0</strong><span>Files</span></div></div><div class="result-panel"><h2>Findings</h2><div id="findings"></div></div><div class="result-panel"><h2>Source Inventory</h2><div id="inventory" class="mono"></div></div></section>
+  </section>
+
+  
+</main>
+<div id='cx'><div class='statband'><div class='sec'><div class='stats'><div class='stat reveal '><b data-count='3'>3</b><span>Download formats</span></div><div class='stat reveal d1'><b data-count='250'>250</b><span>Files per project</span></div><div class='stat reveal d2'><b data-count='4'>4</b><span>Result levels</span></div><div class='stat reveal d3'><b data-count='0'>0</b><span>Accounts needed</span></div></div></div></div><div class='sec' id='cx-how'><div class='sh reveal'><h2>From website address to report</h2><p>Three simple steps.</p></div><div class='steps'><div class='step reveal'><div class='sv'><div class='sv-in'><div class='typed'><span>https://example.com</span></div><div class='arr'>&#8595;</div><div class='sbox'>index.html · app.js · style.css</div></div></div><div><div class='num'>1</div><h3>Give it a website or a ZIP</h3><p>Paste a public address in Analyze URL, or upload your files or a project ZIP.</p><ul><li>Public http and https addresses</li><li>Local and private network addresses are blocked</li></ul></div></div><div class='step reveal'><div class='sv'><div class='flow'><div class='node'><i><svg class='cxi' viewBox='0 0 24 24' aria-hidden='true'><path d='M3 4h18v16H3zM3 9h18'/></svg></i>Website</div><div class='dash'></div><div class='node'><i><svg class='cxi' viewBox='0 0 24 24' aria-hidden='true'><path d='M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM20 20l-4-4'/></svg></i>Scan</div><div class='dash'></div><div class='node'><i><svg class='cxi' viewBox='0 0 24 24' aria-hidden='true'><path d='M5 3h9l5 5v13H5zM14 3v5h5'/></svg></i>Report</div></div></div><div><div class='num'>2</div><h3>CodBy reads the files</h3><p>It follows the linked files of the same site and checks the text for risky patterns. The scanned code is never run.</p><ul><li>Reads directly, or through a public relay if blocked</li><li>Shows which files were skipped and why</li></ul></div></div><div class='step reveal'><div class='sv'><div class='counter'><b data-count='3'>3</b><span>download formats</span><br/><span class='up'>ZIP · Markdown · JSON</span></div></div><div><div class='num'>3</div><h3>Review, edit and download</h3><p>Read each finding, open the files, use Find &amp; Replace, then download what you need.</p><ul><li>All files as a ZIP</li><li>Report as Markdown or JSON</li></ul></div></div></div></div><div class='band' id='cx-features'><div class='sec'><div class='sh reveal'><h2>Three things you will use most</h2></div><div class='f3'><div class='fc reveal'><div class='fv'><div class='bars'><i style='--h:45%'></i><i style='--h:68%'></i><i style='--h:92%'></i><i style='--h:60%'></i></div></div><h3>Clear findings</h3><p>Results are grouped as High, Medium, Low or Good, each with what was found and what to do.</p></div><div class='fc reveal d1'><div class='fv'><div class='tree'><span>&#128193; project</span><span>index.html</span><span>css/style.css</span><span>js/app.js</span></div></div><h3>Project workspace</h3><p>Keeps folder paths. Search every file, jump to a line, edit, replace or delete.</p></div><div class='fc reveal d2'><div class='fv'><div class='dl'><svg class='cxi' viewBox='0 0 24 24' aria-hidden='true'><path d='M12 3v12M7 10l5 5 5-5M4 20h16'/></svg></div></div><h3>Take it with you</h3><p>Download the updated project as a ZIP, or the report as Markdown or JSON.</p></div></div></div></div><div class='sec'><div class='sh reveal'><h2>What it looks for</h2></div><div class='fg'><div class='mf reveal '><i><svg class='cxi' viewBox='0 0 24 24' aria-hidden='true'><path d='M12 3 4 6v6l8 9 8-9V6zM9 12l2 2 4-4'/></svg></i><div><h4>Exposed secrets</h4><p>Private key, cloud key and token patterns left in public code.</p></div></div><div class='mf reveal d1'><i><svg class='cxi' viewBox='0 0 24 24' aria-hidden='true'><path d='M13 2 3 14h9l-1 8 10-12h-9z'/></svg></i><div><h4>Risky JavaScript</h4><p>eval, new Function and HTML injection points.</p></div></div><div class='mf reveal d2'><i><svg class='cxi' viewBox='0 0 24 24' aria-hidden='true'><path d='M3 4h18v16H3zM3 9h18'/></svg></i><div><h4>Outside scripts</h4><p>Third-party scripts and files loaded from other domains.</p></div></div><div class='mf reveal '><i><svg class='cxi' viewBox='0 0 24 24' aria-hidden='true'><path d='M5 3h9l5 5v13H5zM14 3v5h5'/></svg></i><div><h4>Source maps</h4><p>Hints that original source code may be public.</p></div></div><div class='mf reveal d1'><i><svg class='cxi' viewBox='0 0 24 24' aria-hidden='true'><path d='M3 3h18v18H3zM3 9h18M9 21V9'/></svg></i><div><h4>Frames and policy</h4><p>Iframes without a sandbox and missing Content-Security-Policy markers.</p></div></div><div class='mf reveal d2'><i><svg class='cxi' viewBox='0 0 24 24' aria-hidden='true'><path d='M6 2h12v20H6zM11 18h2'/></svg></i><div><h4>Works on phones</h4><p>The whole tool fits a small screen.</p></div></div></div></div><div class='sec flat' id='cx-work'><div class='sh reveal'><h2>How does it work?</h2></div><div class='cardx reveal'><ul><li><b>Your browser does the work.</b> The analysis, ZIP reading and report are made by JavaScript in your browser.</li><li><b>URL scan has two routes.</b> First your browser asks the site directly. If the site does not allow it, a free public relay fetches the public file.</li><li><b>What a relay can see.</b> The address you scan and the public files it fetches. Your uploaded files do not go there.</li><li><b>Limits.</b> A scan reads up to 250 files and 80 MB. Through a relay, up to 100 extra files; very large files may fail.</li><li><b>Safe boundary.</b> It only reads. It does not log in, submit forms, attack or change any website.</li></ul><p><a href='/p/privacy.html'>Privacy Policy</a> &#183; <a href='/p/disclaimer.html'>Disclaimer</a> &#183; <a href='/p/contact.html'>Contact</a></p></div></div><div class='sec flat' id='cx-faq'><div class='sh reveal'><h2>Questions and clear answers</h2></div><div class='faq'><details class='reveal'><summary>What does CodBy do?</summary><p>It reads the public front-end files of a website, or the files you upload, and lists them with possible security issues. You can search, edit and download the project.</p></details><details class='reveal'><summary>Do I need an account?</summary><p>No. There is no sign-up and this site has no database of its own.</p></details><details class='reveal'><summary>Which files can a URL scan find?</summary><p>HTML pages, CSS, JavaScript, images, fonts and other files that the pages link to on the same site. Files from other domains are listed but not downloaded.</p></details><details class='reveal'><summary>Can it download server code or a database?</summary><p>No. Only files that a website sends publicly to a browser can be read. PHP, server functions, databases and private areas are not accessible.</p></details><details class='reveal'><summary>Why was a relay used?</summary><p>Many websites do not allow another website to read them from your browser. In that case the address is sent to a free public relay, AllOrigins or CodeTabs, which fetches the public file. These relays are run by other people. Do not enter private links or links that contain passwords or tokens.</p></details><details class='reveal'><summary>Why did a scan fail or skip files?</summary><p>Free relays have size and speed limits and can be busy. Some sites also block them. Wait a minute and try again, or upload the project as a ZIP.</p></details><details class='reveal'><summary>Are response headers checked?</summary><p>Only when the headers can actually be read. In a normal browser scan or a relay scan they are usually hidden, so CodBy skips header findings and does not guess.</p></details><details class='reveal'><summary>Where are my uploaded files processed?</summary><p>Uploaded files and ZIP projects are read inside your browser. They are not sent to a relay.</p></details><details class='reveal'><summary>Does a clean report mean the site is safe?</summary><p>No. This is a static pattern check. Review server rules, access control, dependencies and runtime behaviour as well.</p></details><details class='reveal'><summary>May I scan any website?</summary><p>Scan only websites and code that you own or are authorized to review.</p></details></div></div></div>
+<script type='text/javascript'>
+//<![CDATA[
+
+
+(()=>{
+'use strict';
+const $=id=>document.getElementById(id), state={source:'',url:'',headers:{},files:[],findings:[],time:'',cors:false,assets:[],selectedPath:''};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function setStatus(msg,kind=''){const e=$('status');e.innerHTML=msg;e.className='status show '+kind}
+
+const progUI=(()=>{const el=$('prog');let raf=0,pend=null,kinds={},log=[];
+ const KN={html:'HTML',css:'CSS',js:'JS',image:'Images',font:'Fonts',json:'JSON',sourcemap:'Maps',other:'Other'};
+ const fmt=n=>n<1024?n+' B':n<1048576?(n/1024).toFixed(n<10240?1:0)+' KB':(n/1048576).toFixed(1)+' MB';
+ const short=u=>{try{const x=new URL(u);return (x.pathname+x.search).slice(0,80)||'/'}catch(e){return String(u).slice(0,80)}};
+ const q=s=>el.querySelector(s);
+ function bar(p,ind){const b=q('.pg-bar');b.classList.toggle('ind',!!ind);q('.pg-bar i').style.width=ind?'':p+'%';q('.pg-pct').textContent=ind?'':p+'%'}
+ function paint(){raf=0;const i=pend;if(!i)return;
+  bar(i.total?Math.min(99,Math.round(i.done/i.total*100)):0,false);
+  q('.pg-title').textContent='Downloading files…';
+  $('pgFiles').textContent=i.done+' / '+i.total;$('pgSize').textContent=fmt(i.bytes);$('pgFail').textContent=i.failed;$('pgVia').textContent=i.via==='CodBy server'?'Server':(i.via||'—');
+  $('pgCur').textContent='↓ '+short(i.current);
+  $('pgKinds').textContent=Object.keys(kinds).map(k=>(KN[k]||k)+' '+kinds[k]).join(' · ');
+  const ul=$('pgLog');ul.textContent='';log.slice(-5).forEach(f=>{const li=document.createElement('li'),a=document.createElement('span'),b=document.createElement('small');a.textContent=f.path;b.textContent=fmt(f.size);li.appendChild(a);li.appendChild(b);ul.appendChild(li)})}
+ return{
+  start(host){kinds={};log=[];pend=null;el.classList.remove('hidden');q('.pg-title').textContent='Connecting to '+host+'…';bar(0,true);$('pgFiles').textContent='0 / 0';$('pgSize').textContent='0 KB';$('pgFail').textContent='0';$('pgVia').textContent='—';$('pgCur').textContent='';$('pgKinds').textContent='';$('pgLog').textContent=''},
+  update(i){if(i.last){kinds[i.last.kind]=(kinds[i.last.kind]||0)+1;log.push({path:i.last.path,size:i.last.data.length})}pend=i;if(!raf)raf=requestAnimationFrame(paint)},
+  phase(t){if(raf){cancelAnimationFrame(raf);raf=0}paint();q('.pg-title').textContent=t;bar(100,true)},
+  finish(c){if(raf){cancelAnimationFrame(raf);raf=0}q('.pg-title').textContent='Done — '+c.assets.length+' files downloaded';bar(100,false);$('pgFiles').textContent=c.assets.length+' / '+c.assets.length;$('pgSize').textContent=fmt(c.total);$('pgFail').textContent=c.failed.length;$('pgCur').textContent='';$('pgLog').textContent=''},
+  hide(){if(raf){cancelAnimationFrame(raf);raf=0}el.classList.add('hidden')}
+ }})();
+function reset(){state.source='';state.url='';state.headers={};state.files=[];state.findings=[];state.assets=[];state.selectedPath='';$('results').classList.add('hidden');$('status').className='status';$('status').innerHTML='';$('url').value='';$('projectWorkspace').classList.add('hidden');progUI.hide();}
+function add(findings,level,title,what,fix,evidence=''){findings.push({level,title,what,fix,evidence})}
+function count(re,s){return (s.match(re)||[]).length}
+function snippets(re,s,n=4){let out=[],m;re.lastIndex=0;while((m=re.exec(s))&&out.length<n){let a=Math.max(0,m.index-75),b=Math.min(s.length,m.index+m[0].length+125);out.push(s.slice(a,b).replace(/\s+/g,' '))}return out}
+function analyzeSource(source,meta={}){
+ const f=[], s=source, low=s.toLowerCase(), files=[{name:meta.name||'captured-source',bytes:new Blob([s]).size,kind:meta.kind||'HTML/JS'}];
+ if(/-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----/.test(s)||/"private_key"\s*:/.test(s)) add(f,'high','Private key pattern found','A PEM private key or service-account private_key appears in browser-delivered source.','Immediately revoke/rotate it, remove it from all public builds and move privileged operations to a backend.',snippets(/-----BEGIN[^\n]{0,80}PRIVATE KEY-----|"private_key"\s*:/g,s));
+ const firebase=s.match(/AIza[0-9A-Za-z_-]{20,}/g); if(firebase) add(f,'good','Firebase Web API key exposed','A Firebase Web API key is visible. This is normally public client configuration, not an Admin secret.','Keep it restricted to Firebase APIs and protect Firestore/Storage with Security Rules, Auth, App Check and quotas.',firebase.map(x=>x.slice(0,12)+'…[redacted]'));
+ if(/AKIA[0-9A-Z]{16}/.test(s)) add(f,'high','Cloud access-key pattern found','An AWS-style access key appears in public source.','Revoke and rotate it immediately; never ship cloud credentials to browsers.');
+ if(/(?:client_secret|clientsecret|secret_key|private_key|service_account)\s*[:=]\s*["'][^"']{8,}/i.test(s)) add(f,'high','Hardcoded secret-like assignment','A secret-like variable appears in public source.','Rotate the value and move the operation to a server-side secret store.',snippets(/(?:client_secret|clientsecret|secret_key|private_key|service_account)\s*[:=]\s*["'][^"']{8,}/gi,s));
+ if(/eyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}/.test(s)) add(f,'high','JWT-like token found','A JWT-shaped token is present in source.','Invalidate it and inspect deployment history for the secret origin.');
+ if(/(?:refreshToken|refresh_token|idToken|id_token)["'\s:=]/i.test(s)&&/localStorage/i.test(s)) add(f,'high','Authentication token in localStorage','The source appears to persist refresh/id tokens in browser-readable localStorage.','Prefer a backend session with Secure, HttpOnly, SameSite cookies; treat localStorage as untrusted against XSS or third-party script compromise.',snippets(/(?:refreshToken|refresh_token|idToken|id_token)["'\s:=][\s\S]{0,180}localStorage|localStorage[\s\S]{0,180}(?:refreshToken|refresh_token|idToken|id_token)/gi,s));
+ const ls=count(/\blocalStorage\b/gi,s), ss=count(/\bsessionStorage\b/gi,s); if(ls) add(f,'medium','Browser storage is used','localStorage appears '+ls+' time(s); it can be cleared or modified by the user and is readable by JavaScript.','Do not use it as an authorization boundary. Keep only non-sensitive cache data there; server-enforce limits and ownership.',snippets(/localStorage\.(?:getItem|setItem|removeItem)/g,s));
+ if(/(?:rate|tries|attempt|quota|device|fingerprint)[\s\S]{0,120}localStorage|localStorage[\s\S]{0,120}(?:rate|tries|attempt|quota|device|fingerprint)/i.test(s)) add(f,'medium','Client-side limit/device logic detected','Rate limits, quotas or device identity appear to depend on browser-controlled values.','Treat them as UX friction only; enforce account, device and quota policy on a trusted backend.',snippets(/(?:rate|tries|attempt|quota|device|fingerprint)[\s\S]{0,120}localStorage|localStorage[\s\S]{0,120}(?:rate|tries|attempt|quota|device|fingerprint)/gi,s));
+ const sinks=count(/\.innerHTML\s*=|\.outerHTML\s*=|document\.write\s*\(/g,s); if(sinks) add(f,'low','HTML injection sinks require review','Found '+sinks+' innerHTML/outerHTML/document.write sink(s).','Verify every interpolated user field passes a context-aware escape/sanitizer; prefer textContent and DOM APIs.',snippets(/\.innerHTML\s*=|\.outerHTML\s*=|document\.write\s*\(/g,s));
+ if(/\beval\s*\(|new\s+Function\s*\(/.test(s)) add(f,'high','Dynamic code execution found','eval() or new Function() appears in delivered code.','Remove it or strictly redesign the data flow; it amplifies XSS impact.');
+ if(/srcdoc\s*=|\.srcdoc\s*=/.test(s)&&/https?:\/\/[^\s"']+\/(?:[^\s"']*invoke|[^\s"']*ad)/i.test(s)) add(f,'high','Third-party code in unsandboxed srcdoc','An external script appears to execute inside a srcdoc iframe without a visible sandbox.','Prefer a provider-controlled cross-origin iframe; otherwise sandbox without allow-same-origin and test the resulting origin.',snippets(/srcdoc\s*=|highrevenue|invoke\.js/gi,s));
+ const cspMeta=/Content-Security-Policy/i.test(s), scripts=[...s.matchAll(/<script\b[^>]*?(?:src\s*=\s*["']([^"']+)["'])?[^>]*>/gi)]; if(!cspMeta) add(f,'medium','No CSP meta/header indicator in source','No Content-Security-Policy string was found in the captured source.','Set a response-level CSP with a narrow script/connect/frame policy; a meta tag is weaker than an HTTP header.');
+ else add(f,'good','CSP marker present','A CSP marker exists in the source; verify that the response header is the enforced policy.','Use strict nonce/hash-based script policy and include frame-ancestors, connect-src and form-action.');
+ if(/sourceMappingURL=|\.map(?:["' ?]|$)/i.test(s)) add(f,'low','Source map hint found','A source map reference is present and may expose original source.','Do not publish production source maps containing secrets or private implementation details.');
+ if(/(?:javascript:|data:text\/html)/i.test(s)) add(f,'medium','Dangerous URL scheme pattern','A javascript: or data:text/html scheme appears in source.','Allow-list URL protocols and validate every user-controlled href/src before rendering.');
+ if(/Authorization\s*[:=][^\n]{0,80}Bearer|api[_-]?secret|admin[_-]?sdk/i.test(s)) add(f,'medium','Sensitive backend/auth terminology found','Backend/admin/auth credential terminology appears in source; this is an indicator, not proof of a secret.','Review each match manually and ensure admin credentials never reach the browser.',snippets(/Authorization\s*[:=][^\n]{0,80}Bearer|api[_-]?secret|admin[_-]?sdk/gi,s));
+ if(/feeds\.gamepix\.com|play\.gamepix\.com|GAMEPIX_SID/i.test(s)) add(f,'good','Game provider integration detected','GamePix feed/embed code and a public partner identifier are present. A GamePix SID is normally an integration identifier, not a private admin key.','Confirm the provider dashboard has the correct domain, quota, referrer and monetization restrictions. Never place a provider secret or server credential in Blogger HTML.',snippets(/GAMEPIX_SID|feeds\.gamepix\.com|play\.gamepix\.com/gi,s));
+ const gameFrames=[...s.matchAll(/<iframe\b[^>]*?(?:src|srcdoc)=["'][^"']*(?:game|embed|play)[^"']*["'][^>]*>/gi)]; if(gameFrames.length && gameFrames.some(m=>!/\bsandbox\s*=/.test(m[0]))) add(f,'medium','Game iframe has no sandbox attribute','One or more game/embed iframes appear without sandbox restrictions.','If the game provider supports it, use a sandbox allow-list and explicit allow/referrerpolicy values. Test game compatibility before enabling restrictive flags.',gameFrames.map(m=>m[0].slice(0,500)).slice(0,4));
+ if(/srcdoc\s*=/.test(s)&&/invoke\.js|highperformanceformat|topcreativeformat/i.test(s)) add(f,'high','Third-party ad code runs through srcdoc','Ad scripts are inserted into srcdoc iframes without a visible sandbox.','Prefer a provider-hosted cross-origin iframe. If srcdoc is required, sandbox it without allow-same-origin and keep authentication tokens out of page-readable storage.',snippets(/srcdoc\s*=|invoke\.js|highperformanceformat|topcreativeformat/gi,s));
+ if(/https?:\/\//.test(s)) {const ext=[...new Set([...s.matchAll(/<script[^>]+src=["']([^"']+)["']/gi)].map(m=>m[1]).filter(u=>/^https?:\/\//i.test(u)))]; if(ext.length)add(f,'medium','External scripts are loaded','Found '+ext.length+' external script URL(s).','Minimize third-party scripts, pin/monitor providers and apply CSP; any third-party script can read page data.',ext.slice(0,12));}
+ if(!f.some(x=>x.level==='high'||x.level==='medium')) add(f,'good','No high-confidence secret finding in static scan','The basic static patterns did not find a high-confidence private credential or token leak.','Still review Firebase Rules, server-side authorization, dependencies and runtime behavior.');
+ return {findings:f,files,sourceBytes:new Blob([source]).size,scriptCount:scripts.length,inlineBytes:[...s.matchAll(/<script\b(?![^>]*src=)[^>]*>([\s\S]*?)<\/script>/gi)].reduce((a,m)=>a+m[1].length,0)};
+}
+function headerFindings(headers){const f=[]; const h=Object.fromEntries(Object.entries(headers).map(([k,v])=>[k.toLowerCase(),v])); const checks=[['strict-transport-security','HSTS'],['content-security-policy','CSP'],['referrer-policy','Referrer-Policy'],['permissions-policy','Permissions-Policy'],['x-content-type-options','X-Content-Type-Options']]; checks.forEach(([k,n])=>{if(!h[k])add(f,'low',n+' header not visible','The response did not expose '+n+' to this tool.','Configure it at the response/hosting layer where supported.');}); if(h['x-frame-options']===undefined&&!(h['content-security-policy']||'').includes('frame-ancestors'))add(f,'low','Clickjacking protection not visible','No X-Frame-Options or CSP frame-ancestors was visible.','Set frame-ancestors or X-Frame-Options according to the hosting/Preview requirements.'); return f}
+function render(result){state.findings=[...result.findings,...(state.headersUnknown?[]:headerFindings(state.headers))];$('mHigh').textContent=state.findings.filter(x=>x.level==='high').length;$('mMed').textContent=state.findings.filter(x=>x.level==='medium').length;$('mLow').textContent=state.findings.filter(x=>x.level==='low').length;$('mFiles').textContent=result.files.length; $('findings').innerHTML=state.findings.map(x=>`<article class="finding ${x.level}"><span class="badge">${x.level.toUpperCase()}</span><h3>${esc(x.title)}</h3><p><b>What was found:</b> ${esc(x.what)}</p><p><b>Recommended action:</b> ${esc(x.fix)}</p>${x.evidence?`<div class="mono">${esc(Array.isArray(x.evidence)?x.evidence.join('\n---\n'):x.evidence)}</div>`:''}</article>`).join(''); $('inventory').textContent=JSON.stringify({url:state.url||'local file',capturedAt:state.time,sourceBytes:result.sourceBytes,scriptTags:result.scriptCount,inlineScriptBytes:result.inlineBytes,headers:state.headersUnknown?'not checked (not readable in this scan)':state.headers,files:result.files,externalNotDownloaded:result.external,skipped:result.failed,dependencies:result.dependencies||[]},null,2);renderWorkspace();$('results').classList.remove('hidden');}
+
+const enc=new TextEncoder(),dec=new TextDecoder('utf-8');
+
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const TEXT_EXT=/\.(html?|css|js|mjs|cjs|json|map|svg|txt|xml|webmanifest|ts|jsx|tsx|vue|md)$/i;
+function kindOf(path,ct){const e=(path.match(/\.([a-z0-9]+)$/i)||[,''])[1].toLowerCase();ct=(ct||'').toLowerCase();
+ if(e==='map')return 'sourcemap';if(e==='html'||e==='htm'||/html/.test(ct))return 'html';if(e==='css'||/css/.test(ct))return 'css';if(/^(js|mjs|cjs)$/.test(e)||/javascript/.test(ct))return 'js';
+ if(/^(png|jpe?g|gif|webp|avif|svg|ico|bmp)$/.test(e)||/^image\//.test(ct))return 'image';if(/^(woff2?|ttf|otf|eot)$/.test(e)||/font/.test(ct))return 'font';if(e==='json'||e==='webmanifest'||/json/.test(ct))return 'json';return 'other'}
+/* ===== URL mode, inside this XML =====
+   1) the browser tries the site directly  2) if the site blocks that, a public relay reads the public file.
+   FETCH_HELPER is optional: address of your own fetch-source function. Leave empty if you have none. */
+const FETCH_HELPER='https://melodic-pegasus-669de4.netlify.app/.netlify/functions/fetch-source';
+const HELPER_SCANS_PER_DAY=2;
+const USE_PUBLIC_RELAYS=true;
+const QKEY='cb_srv_scans';
+function quotaList(){try{const a=JSON.parse(localStorage.getItem(QKEY)||'[]'),n=Date.now();return a.filter(t=>n-t<864e5)}catch(e){return[]}}
+function quotaLeft(){return Math.max(0,HELPER_SCANS_PER_DAY-quotaList().length)}
+function quotaUse(){try{const a=quotaList();a.push(Date.now());localStorage.setItem(QKEY,JSON.stringify(a))}catch(e){}}
+let helperOn=false,helperCounted=false,helperDown=false,helperCalls=0;
+const RELAY_MAX_FILES=100;
+const directBlocked=new Set();
+let relayCount=0,relayFails=0,relaySlot=0;
+function relayReset(){directBlocked.clear();relayCount=0;relayFails=0;helperDown=false;helperCounted=false;helperCalls=0;helperOn=!!FETCH_HELPER&&quotaLeft()>0}
+async function timed(href,ms){const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),ms);
+ try{const r=await fetch(href,{credentials:'omit',cache:'no-store',referrerPolicy:'no-referrer',signal:ctl.signal});return{r,bytes:new Uint8Array(await r.arrayBuffer())}}finally{clearTimeout(t)}}
+async function allOriginsPage(href){
+ const x=await timed('https://api.allorigins.win/get?url='+encodeURIComponent(href),25000);if(!x.r.ok)throw new Error('relay HTTP '+x.r.status);
+ const j=JSON.parse(dec.decode(x.bytes)),s=j.status||{};if(typeof j.contents!=='string'||!j.contents)throw new Error('relay returned no content');
+ return{url:s.url||href,status:+s.http_code||0,ct:s.content_type||'',headers:{},bytes:enc.encode(j.contents),via:'AllOrigins',partial:true}}
+async function plainRelay(name,base,href){
+ const x=await timed(base+encodeURIComponent(href),20000);if(!x.r.ok)throw new Error('relay HTTP '+x.r.status);
+ if(!x.bytes.length||(x.bytes.length<400&&/^\s*\{\s*"error"/i.test(dec.decode(x.bytes))))throw new Error('relay returned no content');
+ return{url:href,status:0,ct:x.r.headers.get('content-type')||'',headers:{},bytes:x.bytes,via:name,partial:true}}
+const codeTabs=h=>plainRelay('CodeTabs','https://api.codetabs.com/v1/proxy/?quest=',h);
+const allOriginsRaw=h=>plainRelay('AllOrigins','https://api.allorigins.win/raw?url=',h);
+async function viaRelay(href,isPage){
+ if(!isPage){if(relayCount>=RELAY_MAX_FILES)throw new Error('public relay file limit ('+RELAY_MAX_FILES+')');if(relayFails>=8)throw new Error('public relays stopped answering');relayCount++}
+ for(const way of isPage?[allOriginsPage,codeTabs,allOriginsRaw]:[codeTabs,allOriginsRaw]){
+  const now=Date.now();relaySlot=Math.max(now,relaySlot+250);await sleep(relaySlot-now);
+  try{const out=await way(href);relayFails=0;return out}catch(e){}
+ }
+ relayFails++;
+ throw new Error(isPage?'the site blocks direct browser access and the public relays (AllOrigins, CodeTabs) could not read it right now. Wait a minute and try again, or use Upload File / ZIP.':'could not be read directly or through the relays')}
+async function helperGet(href){
+ helperCalls++;let r;
+ try{r=await fetch(FETCH_HELPER+'?raw=1&url='+encodeURIComponent(href),{cache:'no-store',credentials:'omit'})}catch(e){helperDown=true;throw e}
+ const st=r.headers.get('x-origin-status');
+ if(!st){const j=await r.json().catch(()=>null);if(r.status===403||r.status===404||r.status===405||!j)helperDown=true;const er=new Error((j&&j.error)||('server HTTP '+r.status));er.perUrl=!helperDown;throw er}
+ if(!helperCounted){helperCounted=true;quotaUse()}
+ const bytes=new Uint8Array(await r.arrayBuffer());let hdr={};try{hdr=JSON.parse(decodeURIComponent(r.headers.get('x-origin-headers')||'%7B%7D'))}catch(e){}
+ return{url:r.headers.get('x-final-url')||href,status:+st||200,ct:r.headers.get('x-origin-content-type')||'',headers:hdr,bytes,via:'CodBy server'}}
+async function getRes(href,isPage){
+ const origin=new URL(href).origin;
+ if(!directBlocked.has(origin)){
+  try{const x=await timed(href,12000),r=x.r;
+   return{url:r.url||href,status:r.status,ct:r.headers.get('content-type')||'',headers:Object.fromEntries(r.headers.entries()),bytes:x.bytes,partial:origin!==location.origin,via:'Direct'}}
+  catch(e){directBlocked.add(origin)}
+ }
+ if(helperOn&&!helperDown){try{return await helperGet(href)}catch(e){if(e.perUrl)throw e}}
+ if(!USE_PUBLIC_RELAYS)throw new Error('could not be read directly and the CodBy server is unavailable');
+ return viaRelay(href,isPage)}
+function siteKey(h){const p=h.split('.');return p.length<=2||/^\d+(\.\d+){3}$/.test(h)?h:p.slice(-2).join('.')}
+function sameSite(u,base){return u.hostname===base.hostname||siteKey(u.hostname)===siteKey(base.hostname)}
+function cssRefs(css,base,out){out=out||new Map();const re=/url\(\s*(['"]?)([^'")]*?)\1\s*\)|@import\s+(['"])([^'"]+)\3/gi;let m;
+ while((m=re.exec(css||''))){const v=(m[2]||m[4]||'').trim();addRef(out,v,base,m[4]?'css':'asset')}return out}
+function addRef(out,v,base,kind){if(!v)return;v=v.trim();if(!v||/^(data:|blob:|javascript:|mailto:|tel:|#|about:)/i.test(v))return;try{const u=new URL(v,base);if(!/^https?:$/.test(u.protocol))return;u.hash='';out.set(u.href,kind)}catch(e){}}
+function htmlRefs(html,base){
+ const doc=new DOMParser().parseFromString(html,'text/html'),out=new Map();let b=base;
+ const bh=doc.querySelector('base[href]');if(bh){try{b=new URL(bh.getAttribute('href'),base)}catch(e){}}
+ const add=(v,k)=>addRef(out,v,b,k),addSet=(v,k)=>(v||'').split(',').forEach(x=>add(x.trim().split(/\s+/)[0],k));
+ doc.querySelectorAll('a[href],area[href]').forEach(e=>add(e.getAttribute('href'),'html'));
+ doc.querySelectorAll('form[action]').forEach(e=>add(e.getAttribute('action'),'html'));
+ doc.querySelectorAll('link[href]').forEach(l=>{const rel=(l.getAttribute('rel')||'').toLowerCase();if(/stylesheet|icon|manifest|preload|modulepreload|prefetch|mask-icon/.test(rel))add(l.getAttribute('href'),/stylesheet/.test(rel)?'css':/modulepreload/.test(rel)?'js':'asset')});
+ doc.querySelectorAll('script[src]').forEach(e=>add(e.getAttribute('src'),'js'));
+ doc.querySelectorAll('img,source,video,audio,track,embed,input[type=image]').forEach(e=>{add(e.getAttribute('src'),'asset');addSet(e.getAttribute('srcset'),'asset');add(e.getAttribute('poster'),'asset')});
+ doc.querySelectorAll('object[data]').forEach(e=>add(e.getAttribute('data'),'asset'));
+ doc.querySelectorAll('meta[property="og:image"],meta[name="twitter:image"]').forEach(e=>add(e.getAttribute('content'),'asset'));
+ doc.querySelectorAll('[style]').forEach(e=>cssRefs(e.getAttribute('style'),b,out));
+ doc.querySelectorAll('style').forEach(e=>cssRefs(e.textContent,b,out));
+ return out}
+function jsRefs(js,base){const out=new Map();let m;
+ const sm=/[#@]\s*sourceMappingURL=([^\s*]+)/g;while((m=sm.exec(js.slice(-2000))))addRef(out,m[1],base,'asset');
+ const re=/(?:\bimport|\bexport)\s*(?:[^'"()]*?\sfrom\s*)?['"]([^'"]+)['"]|\bimport\(\s*['"]([^'"]+)['"]\s*\)/g;
+ while((m=re.exec(js))){const v=m[1]||m[2];if(/^(\.{1,2}\/|\/(?!\/))/.test(v))addRef(out,v,base,'js')}return out}
+function toPath(u,base,used){
+ let p=u.pathname;try{p=decodeURIComponent(p)}catch(e){}
+ if(p.endsWith('/'))p+='index.html';
+ if(u.search){const h=[...u.search].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,7).toString(36);p=p.replace(/(\.[A-Za-z0-9]+)?$/,m=>'_'+h+(m||''))}
+ p=p.split('/').filter(x=>x&&x!=='.'&&x!=='..').map(x=>x.replace(/[<>:"\\|?*\x00-\x1f]/g,'_')).join('/')||'index.html';
+ if(u.hostname!==base.hostname)p=u.hostname+'/'+p;
+ let q=p,i=2;while(used.has(q.toLowerCase())){q=p.replace(/(\.[^./]+)?$/,m=>'-'+i+(m||''));i++}used.add(q.toLowerCase());return q}
+async function crawl(startHref,progress){
+ relayReset();
+ const main=await getRes(startHref,true);
+ const finalUrl=new URL(main.url),used=new Set(),assets=[],external=new Set(),failed=[];
+ const html=dec.decode(main.bytes);
+ const mainPath=toPath(finalUrl,finalUrl,used);
+ const mainAsset={path:mainPath,url:finalUrl.href,data:main.bytes,text:html,kind:'html',status:main.status,ct:main.ct,isMain:true,via:main.via||'Direct'};assets.push(mainAsset);
+ const queued=new Set([finalUrl.href.split('#')[0]]),queue=[];
+ const enqueue=(map,depth)=>map.forEach((kind,href)=>{if(queued.has(href))return;queued.add(href);const u=new URL(href);if(!sameSite(u,finalUrl)){external.add(href);return}queue.push({href,kind,depth})});
+ enqueue(htmlRefs(html,finalUrl),1);
+ progress({done:1,total:1+queue.length,bytes:main.bytes.length,failed:0,current:finalUrl.href,last:mainAsset,via:main.via||'Direct'});
+ const MAXF=250,MAXT=80*1024*1024;let total=main.bytes.length,active=0,done=0;
+ async function worker(){while(true){
+  if(!queue.length){if(active===0)return;await sleep(25);continue}
+  const it=queue.shift();active++;let last=null;
+  try{
+   if(assets.length>=MAXF){failed.push({url:it.href,why:'file-count limit ('+MAXF+')'});continue}
+   const r=await getRes(it.href);
+   if(r.status>=400){failed.push({url:it.href,why:'HTTP '+r.status});continue}
+   if(total+r.bytes.length>MAXT){failed.push({url:it.href,why:'total size limit'});continue}
+   total+=r.bytes.length;
+   const u=new URL(r.url),path=toPath(u,finalUrl,used),kind=kindOf(path,r.ct);
+   const a={path,url:r.url,data:r.bytes,kind,status:r.status,ct:r.ct,via:r.via||'Direct'};
+   if(kind==='html'||kind==='css'||kind==='js'||kind==='json'||kind==='sourcemap'||TEXT_EXT.test(path)||/text|json|xml/.test(r.ct)){a.text=dec.decode(r.bytes)}
+   assets.push(a);last=a;
+   if(a.text!==undefined&&it.depth<4){if(kind==='css')enqueue(cssRefs(a.text,u),it.depth+1);else if(kind==='js')enqueue(jsRefs(a.text,u),it.depth+1)}
+  }catch(e){failed.push({url:it.href,why:e.message||'error'})}
+  finally{active--;done++;progress({done:done+1,total:done+1+queue.length+active,bytes:total,failed:failed.length,current:it.href,last,via:last&&last.via})}
+ }}
+ await Promise.all(Array.from({length:6},worker));
+ return{main,finalUrl,assets,external:[...external],failed,total,helperLimited:!!FETCH_HELPER&&!helperOn,helperCalls}
+}
+const CRC=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+function crc32(b){let c=0xFFFFFFFF;for(let i=0;i<b.length;i++)c=CRC[(c^b[i])&255]^(c>>>8);return(c^0xFFFFFFFF)>>>0}
+function makeZip(files){
+ const parts=[],central=[];let offset=0,cdSize=0;const n=new Date(),dt=(((n.getFullYear()-1980)<<9)|((n.getMonth()+1)<<5)|n.getDate())&0xffff,tm=((n.getHours()<<11)|(n.getMinutes()<<5)|(n.getSeconds()>>1))&0xffff;
+ for(const f of files){const name=enc.encode(f.name),crc=crc32(f.data),size=f.data.length;
+  const lh=new DataView(new ArrayBuffer(30));lh.setUint32(0,0x04034b50,true);lh.setUint16(4,20,true);lh.setUint16(6,0x0800,true);lh.setUint16(10,tm,true);lh.setUint16(12,dt,true);lh.setUint32(14,crc,true);lh.setUint32(18,size,true);lh.setUint32(22,size,true);lh.setUint16(26,name.length,true);
+  parts.push(lh.buffer,name,f.data);
+  const ch=new DataView(new ArrayBuffer(46));ch.setUint32(0,0x02014b50,true);ch.setUint16(4,20,true);ch.setUint16(6,20,true);ch.setUint16(8,0x0800,true);ch.setUint16(12,tm,true);ch.setUint16(14,dt,true);ch.setUint32(16,crc,true);ch.setUint32(20,size,true);ch.setUint32(24,size,true);ch.setUint16(28,name.length,true);ch.setUint32(42,offset,true);
+  central.push(ch.buffer,name);offset+=30+name.length+size;cdSize+=46+name.length}
+ const end=new DataView(new ArrayBuffer(22));end.setUint32(0,0x06054b50,true);end.setUint16(8,files.length,true);end.setUint16(10,files.length,true);end.setUint32(12,cdSize,true);end.setUint32(16,offset,true);
+ return new Blob([...parts,...central,end.buffer],{type:'application/zip'})}
+const SKIP_NON_MAIN=new Set(['No high-confidence secret finding in static scan','No CSP meta/header indicator in source','CSP marker present','External scripts are loaded']);
+function analyzeBundle(c){
+ const m=analyzeSource(c.assets[0].text,{name:c.assets[0].path,kind:'URL response'});
+ let f=m.findings.filter(x=>x.title!=='No high-confidence secret finding in static scan');
+ c.assets.forEach(a=>{if(a.isMain||a.text===undefined||a.data.length>2*1024*1024)return;if(!['css','js','json','sourcemap','html'].includes(a.kind))return;
+  analyzeSource(a.text,{name:a.path}).findings.forEach(x=>{if(SKIP_NON_MAIN.has(x.title))return;f.push({...x,what:'['+a.path+'] '+x.what})})});
+ if(!f.some(x=>x.level==='high'||x.level==='medium'))add(f,'good','No high-confidence secret finding in static scan','The basic static patterns did not find a high-confidence private credential or token leak in '+c.assets.length+' downloaded file(s).','Still review Firebase Rules, server-side authorization, dependencies and runtime behavior.');
+ return{findings:f,files:c.assets.map(a=>({name:a.path,bytes:a.data.length,kind:a.kind,status:a.status})),external:c.external.slice(0,60),failed:c.failed.slice(0,60),sourceBytes:c.total,scriptCount:m.scriptCount,inlineBytes:m.inlineBytes}}
+async function analyzeUrl(){
+ let raw=$('url').value.trim();
+ if(raw&&!/^[a-z][a-z0-9+.-]*:/i.test(raw)&&/^[^\s\/]+\.[^\s\/]+/.test(raw)){raw='https://'+raw;$('url').value=raw}
+ if(!/^https?:\/\//i.test(raw)){setStatus('Enter an http:// or https:// URL.','err');return}
+ try{
+  const u=new URL(raw);
+  if(u.username||u.password||['localhost','127.0.0.1','0.0.0.0','::1'].includes(u.hostname)||/^(10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.)/.test(u.hostname)){setStatus('Local/private URLs are blocked. Use a public URL or upload local source files.','err');return}
+  $('analyze').disabled=true;$('status').className='status';$('status').innerHTML='';progUI.start(u.hostname);
+  const c=await crawl(u.href,progUI.update);progUI.phase('Analyzing '+c.assets.length+' files…');await new Promise(r=>setTimeout(r,30));
+  const res=await processProject(c.assets.map(a=>({name:a.path,text:a.text,data:a.data,info:detectSource(a.text||'',a.path),kind:a.kind,status:a.status,ct:a.ct})),{url:c.finalUrl.href,headers:c.main.headers||{},headersUnknown:!!c.main.partial,external:c.external,failed:c.failed});
+  progUI.finish(c);
+  const nf=c.failed.length?'; '+c.failed.length+' skipped':'';
+  setStatus('Scan complete — '+(c.main.status?'HTTP '+c.main.status+'; ':'')+c.assets.length+' files, '+Math.round(c.total/1024)+' KB downloaded'+nf+'. Use “Download All Files (ZIP)”.'+(c.main.via&&c.main.via!=='Direct'?' Read through '+c.main.via+'.':'')+(c.helperLimited?' Daily CodBy server limit reached ('+HELPER_SCANS_PER_DAY+' scans per 24 h), so a public relay was used.':'')+(c.main.partial?' Response headers were not checked.':''),'ok');
+  render(res)
+ }catch(e){progUI.hide();setStatus('URL could not be read: '+esc(e.message),'err')}
+ finally{$('analyze').disabled=false}
+}
+		function detectSource(text, hint=''){
+	 const ext=(hint.match(/\.([a-z0-9]+)$/i)||[])[1]?.toLowerCase()||'';
+	 const rules=[['html',/<!doctype\s+html|<html\b|<head\b|<body\b|<script\b|<style\b/i],['css',/^[\s\S]*?(?:^|\})\s*[.#:\w][^{}]*\{[\s\S]*\}/m],['json',/^\s*(?:\{|\[)[\s\S]*(?:\}|\])\s*$/],['xml',/^\s*<\?xml|<svg\b|<[\w:-]+[^>]*>/i],['typescript',/\binterface\s+\w+|\btype\s+\w+\s*=|:\s*(?:string|number|boolean)\b/],['javascript',/\b(?:const|let|var|function|import|export)\b|=>|document\.|window\./]];
+	 if(['html','htm'].includes(ext))return {kind:'html',label:'HTML',extension:'html'}; if(['css'].includes(ext))return {kind:'css',label:'CSS',extension:'css'}; if(['ts','tsx'].includes(ext))return {kind:'typescript',label:'TypeScript',extension:ext}; if(['js','mjs','cjs','jsx'].includes(ext))return {kind:'js',label:'JavaScript',extension:ext}; if(['json','map','webmanifest'].includes(ext))return {kind:'json',label:'JSON',extension:ext}; if(['xml','svg'].includes(ext))return {kind:'xml',label:'XML',extension:ext};
+	 for(const [kind,re] of rules)if(re.test(text))return {kind,label:kind==='js'?'JavaScript':kind[0].toUpperCase()+kind.slice(1),extension:kind==='typescript'?'ts':kind==='javascript'?'js':kind};
+	 return {kind:'text',label:'Text',extension:'txt'};
+	}
+	function sourceName(name,info){let n=(name||'').trim().replace(/[^a-zA-Z0-9._/-]/g,'_');if(!n)n='source.'+info.extension;if(!/\.[a-z0-9]+$/i.test(n))n+='.'+info.extension;return n.replace(/^\/+/, '');}
+	function findDependencies(text,info){const refs=new Set();let m;const patterns=[/\b(?:import|export)\s*(?:[^'"()]*?\sfrom\s*)?['"]([^'"]+)['"]/g,/\b(?:require|import)\s*\(\s*['"]([^'"]+)['"]\s*\)/g,/url\(\s*['"]?([^'"\)]+)['"]?\s*\)/gi,/<(?:script|link|img|source)[^>]+(?:src|href)=['"]([^'"]+)['"]/gi];for(const re of patterns){while((m=re.exec(text))&&refs.size<100){const v=m[1];if(v&&!/^(data:|https?:|#|mailto:)/i.test(v))refs.add(v)}}return [...refs]}
+	async function processProject(entries,meta={}){
+	 const normalized=entries.map((e,i)=>{const info=e.info||detectSource(e.text,e.name);return {path:sourceName(e.name||('source-'+(i+1)),info),data:e.data||enc.encode(e.text),text:e.text,kind:info.kind,status:e.status||200,ct:e.ct||'',info}});
+	 state.assets=normalized.map(a=>({path:a.path,data:a.data}));state.source=normalized.filter(a=>a.text!==undefined).map(a=>'\n/* ===== FILE: '+a.path+' ===== */\n'+a.text).join('\n');state.url=meta.url||'';state.time=new Date().toISOString();state.headers=meta.headers||{};state.headersUnknown=!!meta.headersUnknown;
+	 const f=[];let scriptCount=0,inlineBytes=0;normalized.forEach(a=>{if(a.text!==undefined){const r=analyzeSource(a.text,{name:a.path,kind:a.info.label});r.findings.filter(x=>x.title!=='No high-confidence secret finding in static scan').forEach(x=>f.push({...x,what:'['+a.path+'] '+x.what}));scriptCount+=r.scriptCount||0;inlineBytes+=r.inlineBytes||0}});if(!f.some(x=>x.level==='high'||x.level==='medium'))add(f,'good','No high-confidence secret finding in static scan','The basic static patterns did not find a high-confidence private credential or token leak in '+normalized.length+' project file(s).','Still review server-side authorization, dependencies and runtime behavior.');
+	 const deps=[...new Set(normalized.flatMap(a=>a.text?findDependencies(a.text,a.info):[]))];return {findings:f,files:normalized.map(a=>({name:a.path,bytes:a.data.length,kind:a.info.label,status:a.status,dependencies:a.text?findDependencies(a.text,a.info):[]})),external:meta.external||[],failed:meta.failed||[],sourceBytes:normalized.reduce((n,a)=>n+a.data.length,0),scriptCount,inlineBytes,dependencies:deps};
+	}
+	function editablePath(path){return /\.(html?|css|js|mjs|cjs|ts|tsx|jsx|vue|json|xml|svg|txt|map|webmanifest|md)$/i.test(path)}
+function safeProjectPath(path){return String(path||'').replace(/\\/g,'/').split('/').filter(x=>x&&x!=='.'&&x!=='..').join('/')||'file.txt'}
+async function unzipProject(file){const bytes=new Uint8Array(await file.arrayBuffer()),dv=new DataView(bytes.buffer);let eocd=-1;for(let i=bytes.length-22;i>=Math.max(0,bytes.length-65557);i--){if(dv.getUint32(i,true)===0x06054b50){eocd=i;break}}if(eocd<0)throw new Error('This ZIP has no valid end record.');const total=dv.getUint16(eocd+10,true),cdOffset=dv.getUint32(eocd+16,true),out=[];let pos=cdOffset;for(let n=0;n<total;n++){if(dv.getUint32(pos,true)!==0x02014b50)throw new Error('ZIP directory is invalid.');const method=dv.getUint16(pos+10,true),csize=dv.getUint32(pos+20,true),usize=dv.getUint32(pos+24,true),nameLen=dv.getUint16(pos+28,true),extraLen=dv.getUint16(pos+30,true),commentLen=dv.getUint16(pos+32,true),localOffset=dv.getUint32(pos+42,true),name=dec.decode(bytes.slice(pos+46,pos+46+nameLen)),path=safeProjectPath(name);pos+=46+nameLen+extraLen+commentLen;if(!path||name.endsWith('/'))continue;if(usize>10*1024*1024)throw new Error(path+' exceeds the 10 MB per-file limit.');const lp=localOffset,localNameLen=dv.getUint16(lp+26,true),localExtraLen=dv.getUint16(lp+28,true),begin=lp+30+localNameLen+localExtraLen,compressed=bytes.slice(begin,begin+csize);let data;if(method===0)data=compressed;else if(method===8&&'DecompressionStream' in window){const stream=new Blob([compressed]).stream().pipeThrough(new DecompressionStream('deflate-raw'));data=new Uint8Array(await new Response(stream).arrayBuffer())}else throw new Error('ZIP entry '+path+' uses an unsupported compression method.');if(data.length!==usize&&usize<50*1024*1024)throw new Error('ZIP entry '+path+' failed size validation.');out.push({name:path,data,text:editablePath(path)?dec.decode(data):undefined,info:editablePath(path)?detectSource(dec.decode(data),path):undefined})}if(!out.length)throw new Error('No usable files were found in the ZIP project.');return out}
+async function readLocalFile(file){const path=safeProjectPath(file.webkitRelativePath||file.name);if(editablePath(path)){const text=await file.text();return{name:path,text,data:enc.encode(text),info:detectSource(text,path)}}return{name:path,data:new Uint8Array(await file.arrayBuffer())}}
+async function analyzeFiles(files){files=[...files];if(!files.length)return;if(files.length>50||files.some(f=>f.size>50*1024*1024)){setStatus('Use up to 50 files, with each file no larger than 50 MB.','err');return}setStatus(`${files.length} project input${files.length===1?'':'s'} being read…`,'busy');try{let parts=[];for(const file of files){if(/\.zip$/i.test(file.name)){setStatus('Opening ZIP project and checking each entry…','busy');parts.push(...await unzipProject(file))}else parts.push(await readLocalFile(file))}if(parts.length>250){throw new Error('Projects are limited to 250 files.')}const res=await processProject(parts);setStatus(`Project ready — ${parts.length} file${parts.length===1?'':'s'} indexed. Search the project, edit or delete a file, then export the updated ZIP.`,'ok');render(res)}catch(e){setStatus('Project could not be imported: '+esc(e.message),'err')}}
+function textForAsset(asset){if(!editablePath(asset.path))return null;try{return dec.decode(asset.data)}catch(e){return null}}
+function renderWorkspace(){$('projectWorkspace').classList.remove('hidden');const files=$('projectFiles'),matches=$('projectMatches'),query=($('projectSearch')?.value||'').trim();if(!files)return;const assets=state.assets||[];$('projectCount').textContent=assets.length+' file'+(assets.length===1?'':'s');$('projectSummary').textContent=state.url?'Indexed from '+state.url:'Local project indexed for review.';files.innerHTML=assets.map(a=>`<button class="project-file ${a.path===state.selectedPath?'active':''}" data-path="${esc(a.path)}"><span>${esc(a.path)}</span><small>${Math.ceil(a.data.length/1024)} KB</small></button>`).join('')||'<div class="workspace-note">No files in this project.</div>';files.querySelectorAll('.project-file').forEach(b=>b.onclick=()=>selectProjectFile(b.dataset.path));let found=[];if(query){assets.forEach(a=>{const text=textForAsset(a);if(text===null)return;let at=0;while((at=text.toLowerCase().indexOf(query.toLowerCase(),at))>=0&&found.length<100){const line=text.slice(0,at).split('\n').length,snip=text.slice(Math.max(0,at-45),Math.min(text.length,at+query.length+80)).replace(/\s+/g,' ');found.push({path:a.path,line,snip});at+=Math.max(query.length,1)}})}matches.innerHTML=found.length?found.map(x=>`<button class="match-item" data-path="${esc(x.path)}" data-line="${x.line}"><b>${esc(x.path)}:${x.line}</b> — ${esc(x.snip)}</button>`).join(''):query?'<div class="workspace-note">No matching location found.</div>':'';matches.querySelectorAll('.match-item').forEach(b=>b.onclick=()=>selectProjectFile(b.dataset.path,+b.dataset.line));if(state.selectedPath&&!assets.some(a=>a.path===state.selectedPath))state.selectedPath='';if(!state.selectedPath){const first=assets.find(a=>textForAsset(a)!==null);if(first)state.selectedPath=first.path}loadSelectedProjectFile()}
+function selectProjectFile(path,line=1){state.selectedPath=path;loadSelectedProjectFile();if(line&&$('projectEditor').setSelectionRange){const text=$('projectEditor').value,idx=text.split('\n').slice(0,line-1).reduce((n,x)=>n+x.length+1,0);$('projectEditor').focus();$('projectEditor').setSelectionRange(idx,Math.min(text.length,idx+Math.max(1,text.slice(idx).indexOf('\n'))))}renderWorkspace()}
+function loadSelectedProjectFile(){const a=(state.assets||[]).find(x=>x.path===state.selectedPath),editor=$('projectEditor');if(!a||!editor){return}const text=textForAsset(a);$('selectedPath').textContent=a.path;$('selectedType').textContent=text===null?'Binary / preview unavailable':(detectSource(text,a.path).label+' source');editor.value=text===null?'This binary file is preserved in the project but is not editable here.':text;editor.disabled=text===null;$('saveProjectFile').disabled=text===null;$('replaceProjectText').disabled=text===null}
+async function reprocessWorkspace(message){const entries=(state.assets||[]).map(a=>{const text=textForAsset(a);return{name:a.path,data:text===null?a.data:enc.encode(text),text,info:text===null?undefined:detectSource(text,a.path)}});const res=await processProject(entries,{url:state.url,headers:state.headers});setStatus(message,'ok');render(res)}
+async function saveSelectedProjectFile(){const a=(state.assets||[]).find(x=>x.path===state.selectedPath);if(!a||!editablePath(a.path))return;a.data=enc.encode($('projectEditor').value);await reprocessWorkspace('File saved and project re-indexed. Export the updated project when ready.')}
+async function deleteSelectedProjectFile(){const path=state.selectedPath;if(!path)return;if(!confirm('Delete '+path+' from this local project export?'))return;state.assets=state.assets.filter(a=>a.path!==path);state.selectedPath='';await reprocessWorkspace('File deleted from the local project export.')} 
+async function replaceInSelectedProjectFile(){const a=(state.assets||[]).find(x=>x.path===state.selectedPath),from=$('replaceFrom').value;if(!a||!from)return;const to=$('replaceTo').value,text=textForAsset(a);if(text===null)return;const count=text.split(from).length-1;if(!count){setStatus('That text was not found in the selected file.','err');return}$('projectEditor').value=text.split(from).join(to);await saveSelectedProjectFile();setStatus('Replaced '+count+' occurrence'+(count===1?'':'s')+' in '+a.path+'.','ok')}
+
+function download(name,type,data){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
+function markdown(){const f=state.findings;let out=`# CodBy Security Report\n\n- URL/source: ${state.url||'local file'}\n- Captured: ${state.time}\n- Source bytes: ${state.source.length}\n- Scope: static, read-only public-source analysis; no login, writes, brute force or destructive tests.\n\n## Summary\n\n- High: ${f.filter(x=>x.level==='high').length}\n- Medium: ${f.filter(x=>x.level==='medium').length}\n- Low/review: ${f.filter(x=>x.level==='low').length}\n\n## Findings\n\n`;f.forEach((x,i)=>{out+=`### ${i+1}. [${x.level.toUpperCase()}] ${x.title}\n\n**What was found:** ${x.what}\n\n**Recommended action:** ${x.fix}\n\n${x.evidence?'**Evidence:**\n\n```\n'+(Array.isArray(x.evidence)?x.evidence.join('\n---\n'):x.evidence)+'\n```\n\n':''}`});return out}
+	$('analyze').onclick=analyzeUrl;$('clear').onclick=reset;$('file').onchange=e=>analyzeFiles(e.target.files);const d=$('drop');['dragenter','dragover'].forEach(x=>d.addEventListener(x,e=>{e.preventDefault();d.classList.add('over')}));['dragleave','drop'].forEach(x=>d.addEventListener(x,e=>{e.preventDefault();d.classList.remove('over')}));d.addEventListener('drop',e=>{if(e.dataTransfer.files.length)analyzeFiles(e.dataTransfer.files)});$('md').onclick=()=>download('safescan-report.md','text/markdown',markdown());$('json').onclick=()=>download('safescan-results.json','application/json',JSON.stringify({url:state.url,capturedAt:state.time,headers:state.headers,findings:state.findings,sourceBytes:state.source.length},null,2));$('source').onclick=()=>{if(!state.assets.length)return;const host=(()=>{try{return new URL(state.url).hostname}catch(e){return 'codby'}})();const files=[...state.assets.map(a=>({name:a.path,data:a.data})),{name:'_codby/report.md',data:enc.encode(markdown())},{name:'_codby/results.json',data:enc.encode(JSON.stringify({url:state.url,capturedAt:state.time,headers:state.headers,findings:state.findings,files:state.assets.map(x=>x.path)},null,2))},{name:'_codby/project.json',data:enc.encode(JSON.stringify({name:host+'-project',source:state.url||'local',capturedAt:state.time,files:state.assets.map(x=>x.path)},null,2))}];download(host+'-source.zip','application/zip',makeZip(files))};$('url').addEventListener('keydown',e=>{if(e.key==='Enter')analyzeUrl()});$('projectSearch').addEventListener('input',renderWorkspace);$('clearProjectSearch').onclick=()=>{$('projectSearch').value='';renderWorkspace()};$('saveProjectFile').onclick=saveSelectedProjectFile;$('deleteProjectFile').onclick=deleteSelectedProjectFile;$('replaceProjectText').onclick=replaceInSelectedProjectFile;
+  const tabs=[['urlTab','urlPanel'],['pasteTab','pastePanel'],['uploadTab','uploadPanel']];
+  function selectMode(which){tabs.forEach(([tab,panel])=>{const active=tab===which;$(tab).classList.toggle('active',active);$(tab).setAttribute('aria-selected',active?'true':'false');$(panel).classList.toggle('hidden',!active)});}
+  $('urlTab').onclick=()=>selectMode('urlTab');
+  $('pasteTab').onclick=()=>selectMode('pasteTab');
+  $('uploadTab').onclick=()=>selectMode('uploadTab');
+
+})();
+
+const mb=document.getElementById('menuBtn'),dr=document.getElementById('drawer'),bd=document.getElementById('backdrop');function menu(open){dr.classList.toggle('open',open);bd.classList.toggle('open',open);mb.classList.toggle('open',open);mb.setAttribute('aria-expanded',open?'true':'false');mb.setAttribute('aria-label',open?'Close menu':'Open menu')}mb.onclick=()=>menu(!dr.classList.contains('open'));document.addEventListener('keydown',e=>{if(e.key==='Escape')menu(false)});bd.onclick=()=>menu(false);document.querySelectorAll('.drawer a').forEach(a=>a.onclick=()=>menu(false));
+
+//]]>
+</script>
+<script type='text/javascript'>
+//<![CDATA[
+(function(){
+ if(!('IntersectionObserver' in window))return;
+ document.documentElement.classList.add('js');
+ function count(el){var to=+el.getAttribute('data-count'),t0=performance.now();(function f(t){var p=Math.max(0,Math.min(1,(t-t0)/1200));el.textContent=Math.round(to*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)})(t0)}
+ var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;e.target.classList.add('in');e.target.querySelectorAll('[data-count]').forEach(count);io.unobserve(e.target)})},{threshold:0,rootMargin:'0px 0px -8% 0px'});
+ document.querySelectorAll('#cx .reveal').forEach(function(el){io.observe(el)});
+})();
+//]]>
+</script>
+<script type='text/javascript'>
+//<![CDATA[
+(function(){
+ var btn=document.getElementById('appBtn');if(!btn)return;
+ var standalone=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true;
+ if(standalone){btn.hidden=true;return}
+ var LOGO='https://i.ibb.co/sdhZf2gs/bitr-white-A.png';
+ try{
+  var o=location.origin+'/';
+  var man={name:'CodBy - Website Source Code Analyzer',short_name:'CodBy',start_url:o,scope:o,display:'standalone',background_color:'#ffffff',theme_color:'#ffffff',icons:[{src:LOGO,sizes:'192x192',type:'image/png',purpose:'any'},{src:LOGO,sizes:'512x512',type:'image/png',purpose:'any'}]};
+  var l=document.createElement('link');l.rel='manifest';l.href=URL.createObjectURL(new Blob([JSON.stringify(man)],{type:'application/manifest+json'}));document.head.appendChild(l);
+  var a=document.createElement('link');a.rel='apple-touch-icon';a.href=LOGO;document.head.appendChild(a);
+ }catch(e){}
+ var dp=null;
+ window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e});
+ window.addEventListener('appinstalled',function(){btn.hidden=true;dp=null});
+ function sheet(){
+  var ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
+  var ov=document.createElement('div');ov.className='app-ov';
+  var s=document.createElement('div');s.className='app-sheet';
+  var h=document.createElement('h3');h.textContent='CodBy app lagayein';
+  var ol=document.createElement('ol');
+  (ios?['Safari mein niche Share button dabayein','Add to Home Screen chunein','Add dabayein']:['Browser ka menu (⋮) kholein','Install app ya Add to Home screen chunein','Install dabayein']).forEach(function(t){var li=document.createElement('li');li.textContent=t;ol.appendChild(li)});
+  var b=document.createElement('button');b.type='button';b.textContent='Theek hai';
+  function close(){ov.remove()}
+  b.onclick=close;ov.onclick=function(e){if(e.target===ov)close()};
+  s.appendChild(h);s.appendChild(ol);s.appendChild(b);ov.appendChild(s);document.body.appendChild(ov)}
+ btn.onclick=function(){
+  if(dp){var p=dp;dp=null;p.prompt();return}
+  sheet()}
+})();
+//]]>
+</script>
+<b:else/>
+<header class="site-header"><a class="back" href="/">&#8249; Back to Analyzer</a></header>
+</b:if>
+<div id='mainbody' expr:data-kind='data:view.isPage ? &quot;pages&quot; : (data:view.isPost ? &quot;posts&quot; : &quot;&quot;)'>
+<b:section class='main' id='main' showaddelement='false'>
+<b:widget id='Blog1' locked='true' title='Blog Posts' type='Blog' version='2' visible='true'>
+<b:includable id='main' var='this'>
+<b:if cond='data:view.isPage'>
+<b:loop values='data:posts' var='post'><div class='ptitle'><h1><data:post.title/></h1></div><div class='pwrap'><div class='s-body'><data:post.body/></div></div></b:loop>
+<b:elseif cond='data:view.isPost'/>
+<b:loop values='data:posts' var='post'><div class='ptitle'><h1><data:post.title/></h1></div><div class='pwrap'><div class='s-body'><data:post.body/></div></div></b:loop>
+<b:elseif cond='data:view.isMultipleItems and !data:view.isHomepage'/>
+<div class='ptitle'><h1>SEO Guides</h1></div><div class='pwrap'><b:loop values='data:posts' var='post'><a class='plist' expr:href='data:post.url'><data:post.title/></a></b:loop></div>
+<b:elseif cond='data:view.isError'/>
+<div class='pwrap'><p>Page not found. <a href='/'>Back to Analyzer</a></p></div>
+</b:if>
+</b:includable>
+</b:widget>
+</b:section>
+</div>
+<footer><div class="footer-links"><a href="/p/about.html">About Us</a><a href="/p/privacy.html">Privacy Policy</a><a href="/p/terms.html">Terms &amp; Conditions</a><a href="/p/contact.html">Contact Us</a><a href="/p/disclaimer.html">Disclaimer</a><a href="/p/help.html">Help &amp; Support</a><a href="/search?max-results=20">SEO Guides</a><a href="/p/developer.html">Developer</a></div><div class="footer-brand"><p class="brand">CodBy — Website Source Code Analyzer</p><p class="dev">Developed by <a href="/p/developer.html" style="font-weight:700;text-decoration:none"><strong>Codebyshareef</strong></a></p></div></footer>
+<b:if cond='!data:view.isHomepage'>
+<script type='text/javascript'>
+//<![CDATA[
+/* safety net: empty page or post body is loaded from the Blogger feed */
+(async function(){
+  var box=document.getElementById('mainbody'),kind=box&&box.getAttribute('data-kind');
+  if(!kind||box.querySelector('.s-body'))return;
+  try{
+    var r=await fetch('/feeds/'+kind+'/default?alt=json&max-results=500'),j=await r.json();
+    var e=(j.feed.entry||[]).find(function(x){return (x.link||[]).some(function(l){return l.rel==='alternate'&&new URL(l.href,location.origin).pathname===location.pathname})});
+    if(!e)return;
+    var w=document.createElement('div');w.className='pwrap';var h=document.createElement('h1');h.textContent=e.title.$t;var d=document.createElement('div');d.className='s-body';d.innerHTML=e.content.$t;w.appendChild(h);w.appendChild(d);box.appendChild(w);
+  }catch(err){}
+})();
+//]]>
+</script>
+</b:if>
+</body>
+</html>
